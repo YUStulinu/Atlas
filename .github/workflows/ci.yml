@@ -29,7 +29,9 @@ jobs:
         run: ctest --test-dir engine/build -C Release --output-on-failure
       - name: A real neighbourhood (fixture)
         run: |
-          bin=$(ls engine/build/Release/atlas-engine* engine/build/atlas-engine 2>/dev/null | head -1)
+          # Multi-config generators (Visual Studio) put it in Release/, the others in the build folder.
+          bin=engine/build/atlas-engine
+          [ -f engine/build/Release/atlas-engine.exe ] && bin=engine/build/Release/atlas-engine.exe
           "$bin" build fixture --osm data/fixture --out engine/build/cities
           "$bin" bench-routing fixture --cities engine/build/cities --pairs 200 | tee routing.json
           grep -q '"wrong_distances":0' routing.json && grep -q '"wrong_paths":0' routing.json && grep -q '"matrix_wrong":0' routing.json
