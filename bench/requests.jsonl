@@ -1,0 +1,50 @@
+{"id":"r01","lang":"ro","city":"rome","text":"3 zile în Roma, buget mediu, nu vreau să merg mai mult de 20 de minute între obiective, muzee dimineața","gold":{"days":3,"budget":"medium","max_walk_minutes":20,"morning":["museum"]}}
+{"id":"r02","lang":"ro","city":"rome","text":"O zi relaxată, fără biserici, vreau neapărat Colosseumul și Forumul Roman","gold":{"days":1,"pace":"relaxed","avoid":["church"],"must_see":["Colosseum","Forumul Roman"]}}
+{"id":"r03","lang":"ro","city":"rome","text":"2 zile, buget mic, artă și parcuri, pornim de la Fontana di Trevi","gold":{"days":2,"budget":"low","interests":["museum","gallery","park"],"base":"Fontana di Trevi"}}
+{"id":"r04","lang":"ro","city":"rome","text":"Vreau să văd cât mai multe în 2 zile, nu mă deranjează să merg mult","gold":{"days":2,"pace":"packed","max_walk_minutes":0}}
+{"id":"r05","lang":"ro","city":"rome","text":"4 zile în Roma de pe 12 mai 2027, începem la 10 și terminăm la 18, fără pauză de prânz","gold":{"days":4,"start_date":"2027-05-12","day_start":"10:00","day_end":"18:00","lunch":false}}
+{"id":"r06","lang":"ro","city":"rome","text":"O zi, istorie antică și priveliști, maxim un sfert de oră de mers între obiective","gold":{"days":1,"interests":["ruins","monument","viewpoint"],"max_walk_minutes":15}}
+{"id":"r07","lang":"ro","city":"rome","text":"3 zile cu copiii, ritm lejer, parcuri și grădina zoologică, fără muzee","gold":{"days":3,"pace":"relaxed","interests":["park","zoo"],"avoid":["museum"]}}
+{"id":"r08","lang":"ro","city":"rome","text":"Două zile, a doua zi va ploua, vreau Muzeele Vaticanului și Pantheonul","gold":{"days":2,"rain_days":[2],"must_see":["Muzeele Vaticanului","Pantheon"]}}
+{"id":"r09","lang":"ro","city":"rome","text":"O zi, buget mare, palate și galerii dimineața, după-amiaza biserici","gold":{"days":1,"budget":"high","interests":["palace","gallery","church"],"morning":["palace","gallery"]}}
+{"id":"r10","lang":"ro","city":"rome","text":"3 zile, sar peste Fontana di Trevi că e prea aglomerată, cazați lângă Termini","gold":{"days":3,"skip":["Fontana di Trevi"],"base":"Termini"}}
+{"id":"r11","lang":"ro","city":"rome","text":"Weekend în Roma, plimbări de maxim 10 minute, muzee și galerii doar dimineața","gold":{"days":2,"max_walk_minutes":10,"interests":["museum","gallery"],"morning":["museum","gallery"]}}
+{"id":"r12","lang":"ro","city":"rome","text":"O singură zi, cât mai multe obiective, încep la 8 dimineața","gold":{"days":1,"pace":"packed","day_start":"08:00"}}
+{"id":"r13","lang":"ro","city":"rome","text":"5 zile, buget redus, natură și priveliști, nimic cu bilet scump","gold":{"days":5,"budget":"low","interests":["park","viewpoint"]}}
+{"id":"r14","lang":"ro","city":"bucharest","text":"2 zile în București, muzee dimineața, maxim 15 minute pe jos între obiective","gold":{"days":2,"morning":["museum"],"max_walk_minutes":15}}
+{"id":"r15","lang":"ro","city":"bucharest","text":"O zi, vreau să văd Palatul Parlamentului și Ateneul Român, buget mediu","gold":{"days":1,"must_see":["Palatul Parlamentului","Ateneul Român"],"budget":"medium"}}
+{"id":"r16","lang":"ro","city":"bucharest","text":"3 zile relaxate în București, parcuri și biserici, fără monumente","gold":{"days":3,"pace":"relaxed","interests":["park","church"],"avoid":["monument"]}}
+{"id":"r17","lang":"ro","city":"bucharest","text":"O zi, plouă toată ziua, doar locuri închise","gold":{"days":1,"rain_days":[1]}}
+{"id":"r18","lang":"ro","city":"bucharest","text":"Două zile, pornim de la Piața Unirii, terminăm în fiecare zi la 17","gold":{"days":2,"base":"Piața Unirii","day_end":"17:00"}}
+{"id":"r19","lang":"ro","city":"bucharest","text":"Vreau o zi cu palate și muzee, fără să merg mai mult de jumătate de oră între ele","gold":{"days":1,"interests":["palace","museum"],"max_walk_minutes":30}}
+{"id":"r20","lang":"ro","city":"bucharest","text":"2 zile, prima zi plouă, mă interesează istoria, sar peste Grădina Cișmigiu","gold":{"days":2,"rain_days":[1],"interests":["ruins","monument"],"skip":["Grădina Cișmigiu"]}}
+{"id":"r21","lang":"ro","city":"rome","text":"Trei zile tihnite, cu mult timp la masa de prânz, biserici frumoase și galerii","gold":{"days":3,"pace":"relaxed","lunch":true,"interests":["church","gallery"]}}
+{"id":"r22","lang":"ro","city":"rome","text":"O zi, să nu mergem mai mult de 1 km între obiective","gold":{"days":1,"max_walk_minutes":13}}
+{"id":"r23","lang":"ro","city":"rome","text":"Vreau 2 zile cu Castel Sant'Angelo și Bazilica Sf. Petru, fără muzee","gold":{"days":2,"must_see":["Castel Sant'Angelo","Bazilica Sf. Petru"],"avoid":["museum"]}}
+{"id":"r24","lang":"ro","city":"bucharest","text":"O zi în centrul vechi, buget mic, fără prânz, terminăm la 16","gold":{"days":1,"budget":"low","lunch":false,"day_end":"16:00"}}
+{"id":"r25","lang":"ro","city":"rome","text":"4 zile, palate și castele dimineața, după-amiaza parcuri, maxim 25 de minute de mers","gold":{"days":4,"interests":["palace","castle","park"],"morning":["palace","castle"],"max_walk_minutes":25}}
+{"id":"e01","lang":"en","city":"rome","text":"One relaxed day, ancient Rome and good views, no churches, must see the Colosseum","gold":{"days":1,"pace":"relaxed","interests":["ruins","monument","viewpoint"],"avoid":["church"],"must_see":["Colosseum"]}}
+{"id":"e02","lang":"en","city":"rome","text":"3 days in Rome on a medium budget, max 20 minutes walking between sights, museums in the morning","gold":{"days":3,"budget":"medium","max_walk_minutes":20,"morning":["museum"]}}
+{"id":"e03","lang":"en","city":"rome","text":"Two packed days, I want to see as much as possible, starting at 8am","gold":{"days":2,"pace":"packed","day_start":"08:00"}}
+{"id":"e04","lang":"en","city":"rome","text":"A cheap weekend: free places, parks and churches, staying near the Pantheon","gold":{"days":2,"budget":"low","interests":["park","church"],"base":"Pantheon"}}
+{"id":"e05","lang":"en","city":"rome","text":"Four days from June 3rd 2027, skip the Trevi Fountain, we love art galleries","gold":{"days":4,"start_date":"2027-06-03","skip":["Trevi Fountain"],"interests":["gallery","museum"]}}
+{"id":"e06","lang":"en","city":"rome","text":"One day, it's going to rain, indoor places only, no lunch break","gold":{"days":1,"rain_days":[1],"lunch":false}}
+{"id":"e07","lang":"en","city":"rome","text":"3 days with kids: parks, the zoo, no long walks (10 minutes max), slow pace","gold":{"days":3,"interests":["park","zoo"],"max_walk_minutes":10,"pace":"relaxed"}}
+{"id":"e08","lang":"en","city":"rome","text":"I have a day and a big budget, palaces in the morning, viewpoints at sunset, finish at 20:00","gold":{"days":1,"budget":"high","interests":["palace","viewpoint"],"morning":["palace"],"day_end":"20:00"}}
+{"id":"e09","lang":"en","city":"rome","text":"Two days, the Vatican Museums and St Peter's are a must, avoid ruins","gold":{"days":2,"must_see":["Vatican Museums","St Peter's"],"avoid":["ruins"]}}
+{"id":"e10","lang":"en","city":"rome","text":"5 days in Rome, rain expected on days 2 and 4, history and museums","gold":{"days":5,"rain_days":[2,4],"interests":["ruins","monument","museum"]}}
+{"id":"e11","lang":"en","city":"rome","text":"A day of churches and castles, starting at 10, walking at most half an hour between places","gold":{"days":1,"interests":["church","castle"],"day_start":"10:00","max_walk_minutes":30}}
+{"id":"e12","lang":"en","city":"rome","text":"Weekend trip, normal pace, skip the Spanish Steps and the Colosseum, we've seen them","gold":{"days":2,"pace":"normal","skip":["Spanish Steps","Colosseum"]}}
+{"id":"e13","lang":"en","city":"rome","text":"Three days, galleries and museums but only before lunch, parks in the afternoon","gold":{"days":3,"interests":["gallery","museum","park"],"morning":["gallery","museum"]}}
+{"id":"e14","lang":"en","city":"bucharest","text":"Two days in Bucharest, museums in the morning, at most 15 minutes on foot between places","gold":{"days":2,"morning":["museum"],"max_walk_minutes":15}}
+{"id":"e15","lang":"en","city":"bucharest","text":"One day, parks and palaces, must see the Palace of the Parliament","gold":{"days":1,"interests":["park","palace"],"must_see":["Palace of the Parliament"]}}
+{"id":"e16","lang":"en","city":"bucharest","text":"A rainy day in Bucharest on a low budget, indoor things","gold":{"days":1,"rain_days":[1],"budget":"low"}}
+{"id":"e17","lang":"en","city":"bucharest","text":"Three relaxed days, churches and monuments, no museums, we stay at Piata Romana","gold":{"days":3,"pace":"relaxed","interests":["church","monument"],"avoid":["museum"],"base":"Piata Romana"}}
+{"id":"e18","lang":"en","city":"bucharest","text":"Day trip, finish by 5pm, the Romanian Athenaeum is a must","gold":{"days":1,"day_end":"17:00","must_see":["Romanian Athenaeum"]}}
+{"id":"e19","lang":"en","city":"bucharest","text":"Two days, history buff, walking up to a mile between stops is fine","gold":{"days":2,"interests":["ruins","monument"],"max_walk_minutes":20}}
+{"id":"e20","lang":"en","city":"bucharest","text":"One packed day, everything worth seeing, skip lunch","gold":{"days":1,"pace":"packed","lunch":false}}
+{"id":"e21","lang":"en","city":"rome","text":"I'd like a gentle two days, with a long lunch, seeing a few beautiful churches","gold":{"days":2,"pace":"relaxed","lunch":true,"interests":["church"]}}
+{"id":"e22","lang":"en","city":"rome","text":"one day rome, no walking limit, museums first thing","gold":{"days":1,"max_walk_minutes":0,"morning":["museum"]}}
+{"id":"e23","lang":"en","city":"rome","text":"Six days, from 9 to 6 each day, medium budget","gold":{"days":6,"day_start":"09:00","day_end":"18:00","budget":"medium"}}
+{"id":"e24","lang":"en","city":"rome","text":"Two days; on the first it rains; castles and palaces; must see Castel Sant'Angelo","gold":{"days":2,"rain_days":[1],"interests":["castle","palace"],"must_see":["Castel Sant'Angelo"]}}
+{"id":"e25","lang":"en","city":"rome","text":"A day for gardens and viewpoints, we start from the Colosseum, no zoo","gold":{"days":1,"interests":["park","viewpoint"],"base":"Colosseum","avoid":["zoo"]}}

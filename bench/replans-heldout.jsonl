@@ -1,0 +1,10 @@
+{"id":"k01","lang":"ro","days":3,"today":3,"text":"azi plouă torențial","gold":{"rain_days":[3]}}
+{"id":"k02","lang":"ro","days":2,"today":1,"text":"suntem obosiți, mai încet","gold":{"pace":"relaxed"}}
+{"id":"k03","lang":"ro","days":3,"today":2,"text":"renunțăm la Galleria Borghese, e plin","gold":{"skip":["Galleria Borghese"]}}
+{"id":"k04","lang":"ro","days":2,"today":1,"text":"terminăm azi la 16:30","gold":{"day_end":"16:30"}}
+{"id":"k05","lang":"ro","days":3,"today":1,"text":"mâine nu mai plouă, iar de acum fără biserici","gold":{"dry_days":[2],"avoid":["church"]}}
+{"id":"k06","lang":"en","days":2,"today":2,"text":"add the Spanish Steps please","gold":{"add":["Spanish Steps"]}}
+{"id":"k07","lang":"en","days":4,"today":2,"text":"we feel great, squeeze in more sights","gold":{"pace":"packed"}}
+{"id":"k08","lang":"en","days":3,"today":1,"text":"no walks longer than 8 minutes from now on","gold":{"max_walk_minutes":8}}
+{"id":"k09","lang":"en","days":3,"today":2,"text":"it's going to pour tomorrow","gold":{"rain_days":[3]}}
+{"id":"k10","lang":"en","days":2,"today":1,"text":"let's do the museums in the morning tomorrow","gold":{"morning":["museum"]}}

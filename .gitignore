@@ -1,0 +1,14 @@
+# Downloaded and built
+/third_party/
+/bin/
+engine/build/
+web/node_modules/
+web/dist/
+data/osm/
+data/cities/
+data/cache/
+data/plans/
+data/fetch.log
+
+# Models never go in git
+*.gguf

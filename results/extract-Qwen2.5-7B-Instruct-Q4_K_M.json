@@ -1,0 +1,1407 @@
+{
+ "by_field_stated": {
+  "avoid": 1,
+  "base": 1,
+  "budget": 1,
+  "day_end": 1,
+  "day_start": 1,
+  "days": 1,
+  "interests": 0.88,
+  "lunch": 1,
+  "max_walk_minutes": 1,
+  "morning": 1,
+  "must_see": 1,
+  "pace": 0.9230769230769231,
+  "rain_days": 1,
+  "skip": 1,
+  "start_date": 1
+ },
+ "fully_correct": 0.74,
+ "fully_correct_en": 0.8,
+ "fully_correct_ro": 0.68,
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "ms_median": 3461,
+ "requests": 50,
+ "rows": [
+  {
+   "ID": "r01",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 20,
+    "pace": "normal",
+    "interests": [
+     "museum"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "museum"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 4408
+  },
+  {
+   "ID": "r02",
+   "Lang": "ro",
+   "Wrong": [
+    "interests"
+   ],
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "relaxed",
+    "interests": [
+     "ruins",
+     "monument"
+    ],
+    "avoid": [
+     "church"
+    ],
+    "must_see": [
+     "Colosseumul",
+     "Forumul Roman"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3598
+  },
+  {
+   "ID": "r03",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "low",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "museum",
+     "gallery",
+     "park"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "Fontana di Trevi",
+    "rain_days": []
+   },
+   "Ms": 3653
+  },
+  {
+   "ID": "r04",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "packed",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3196
+  },
+  {
+   "ID": "r05",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 4,
+    "start_date": "2027-05-12",
+    "day_start": "10:00",
+    "day_end": "18:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": false,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3478
+  },
+  {
+   "ID": "r06",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 15,
+    "pace": "normal",
+    "interests": [
+     "ruins",
+     "viewpoint",
+     "monument"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3400
+  },
+  {
+   "ID": "r07",
+   "Lang": "ro",
+   "Wrong": [
+    "must_see"
+   ],
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "relaxed",
+    "interests": [
+     "park",
+     "zoo"
+    ],
+    "avoid": [
+     "museum"
+    ],
+    "must_see": [
+     "grădina zoologică"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3653
+  },
+  {
+   "ID": "r08",
+   "Lang": "ro",
+   "Wrong": [
+    "interests"
+   ],
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "museum"
+    ],
+    "avoid": [],
+    "must_see": [
+     "Muzeele Vaticanului",
+     "Pantheonul"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": [
+     2
+    ]
+   },
+   "Ms": 3653
+  },
+  {
+   "ID": "r09",
+   "Lang": "ro",
+   "Wrong": [
+    "interests"
+   ],
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "high",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "palace",
+     "gallery"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "palace",
+     "gallery"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3490
+  },
+  {
+   "ID": "r10",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [
+     "Fontana di Trevi"
+    ],
+    "morning": [],
+    "lunch": true,
+    "base": "Termini",
+    "rain_days": []
+   },
+   "Ms": 3529
+  },
+  {
+   "ID": "r11",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 10,
+    "pace": "normal",
+    "interests": [
+     "museum",
+     "gallery"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "museum",
+     "gallery"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3483
+  },
+  {
+   "ID": "r12",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "08:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "packed",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3165
+  },
+  {
+   "ID": "r13",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 5,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "low",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "park",
+     "viewpoint"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3360
+  },
+  {
+   "ID": "r14",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 15,
+    "pace": "normal",
+    "interests": [
+     "museum"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "museum"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3324
+  },
+  {
+   "ID": "r15",
+   "Lang": "ro",
+   "Wrong": [
+    "interests"
+   ],
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "palace",
+     "gallery"
+    ],
+    "avoid": [],
+    "must_see": [
+     "Palatul Parlamentului",
+     "Ateneul Român"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3736
+  },
+  {
+   "ID": "r16",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "relaxed",
+    "interests": [
+     "park",
+     "church"
+    ],
+    "avoid": [
+     "monument"
+    ],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3597
+  },
+  {
+   "ID": "r17",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": [
+     1
+    ]
+   },
+   "Ms": 3347
+  },
+  {
+   "ID": "r18",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "17:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "Piața Unirii",
+    "rain_days": []
+   },
+   "Ms": 3354
+  },
+  {
+   "ID": "r19",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 30,
+    "pace": "normal",
+    "interests": [
+     "palace",
+     "museum"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3343
+  },
+  {
+   "ID": "r20",
+   "Lang": "ro",
+   "Wrong": [
+    "avoid"
+   ],
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "monument",
+     "ruins"
+    ],
+    "avoid": [
+     "park"
+    ],
+    "must_see": [],
+    "skip": [
+     "Grădina Cișmigiu"
+    ],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": [
+     1
+    ]
+   },
+   "Ms": 3743
+  },
+  {
+   "ID": "r21",
+   "Lang": "ro",
+   "Wrong": [
+    "pace"
+   ],
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "church",
+     "gallery"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3255
+  },
+  {
+   "ID": "r22",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 13,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3181
+  },
+  {
+   "ID": "r23",
+   "Lang": "ro",
+   "Wrong": [
+    "interests"
+   ],
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "castle",
+     "church"
+    ],
+    "avoid": [
+     "museum"
+    ],
+    "must_see": [
+     "Castel Sant'Angelo",
+     "Bazilica Sf. Petru"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3880
+  },
+  {
+   "ID": "r24",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "16:00",
+    "budget": "low",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": false,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3170
+  },
+  {
+   "ID": "r25",
+   "Lang": "ro",
+   "Wrong": null,
+   "Got": {
+    "days": 4,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 25,
+    "pace": "normal",
+    "interests": [
+     "palace",
+     "castle",
+     "park"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "palace",
+     "castle"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3763
+  },
+  {
+   "ID": "e01",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "relaxed",
+    "interests": [
+     "ruins",
+     "viewpoint",
+     "monument"
+    ],
+    "avoid": [
+     "church"
+    ],
+    "must_see": [
+     "Colosseum"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3760
+  },
+  {
+   "ID": "e02",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 20,
+    "pace": "normal",
+    "interests": [
+     "museum"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "museum"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3369
+  },
+  {
+   "ID": "e03",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "08:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "packed",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3156
+  },
+  {
+   "ID": "e04",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "low",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "park",
+     "church"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "Pantheon",
+    "rain_days": []
+   },
+   "Ms": 3407
+  },
+  {
+   "ID": "e05",
+   "Lang": "en",
+   "Wrong": [
+    "interests"
+   ],
+   "Got": {
+    "days": 4,
+    "start_date": "2027-06-03",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "gallery"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [
+     "Trevi Fountain"
+    ],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3763
+  },
+  {
+   "ID": "e06",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": false,
+    "base": "",
+    "rain_days": [
+     1
+    ]
+   },
+   "Ms": 3202
+  },
+  {
+   "ID": "e07",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 10,
+    "pace": "relaxed",
+    "interests": [
+     "park",
+     "zoo"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3414
+  },
+  {
+   "ID": "e08",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "20:00",
+    "budget": "high",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "palace",
+     "viewpoint"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "palace"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3588
+  },
+  {
+   "ID": "e09",
+   "Lang": "en",
+   "Wrong": [
+    "interests"
+   ],
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "museum"
+    ],
+    "avoid": [
+     "ruins"
+    ],
+    "must_see": [
+     "Vatican Museums",
+     "St Peter's"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3714
+  },
+  {
+   "ID": "e10",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 5,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "monument",
+     "museum",
+     "ruins"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": [
+     2,
+     4
+    ]
+   },
+   "Ms": 3427
+  },
+  {
+   "ID": "e11",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "10:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 30,
+    "pace": "normal",
+    "interests": [
+     "church",
+     "castle"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3364
+  },
+  {
+   "ID": "e12",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [
+     "Spanish Steps",
+     "Colosseum"
+    ],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3680
+  },
+  {
+   "ID": "e13",
+   "Lang": "en",
+   "Wrong": [
+    "day_end",
+    "interests"
+   ],
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "13:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "gallery",
+     "museum"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "gallery",
+     "museum"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3461
+  },
+  {
+   "ID": "e14",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 15,
+    "pace": "normal",
+    "interests": [
+     "museum"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "museum"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3318
+  },
+  {
+   "ID": "e15",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "park",
+     "palace"
+    ],
+    "avoid": [],
+    "must_see": [
+     "Palace of the Parliament"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3449
+  },
+  {
+   "ID": "e16",
+   "Lang": "en",
+   "Wrong": [
+    "interests"
+   ],
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "low",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "museum",
+     "gallery",
+     "palace",
+     "castle"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": [
+     1
+    ]
+   },
+   "Ms": 3532
+  },
+  {
+   "ID": "e17",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 3,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "relaxed",
+    "interests": [
+     "church",
+     "monument",
+     "ruins"
+    ],
+    "avoid": [
+     "museum"
+    ],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "Piata Romana",
+    "rain_days": []
+   },
+   "Ms": 3626
+  },
+  {
+   "ID": "e18",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "17:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [
+     "Romanian Athenaeum"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3288
+  },
+  {
+   "ID": "e19",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 21,
+    "pace": "normal",
+    "interests": [
+     "ruins",
+     "monument"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3358
+  },
+  {
+   "ID": "e20",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "packed",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": false,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 4559
+  },
+  {
+   "ID": "e21",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "relaxed",
+    "interests": [
+     "church"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3221
+  },
+  {
+   "ID": "e22",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "museum"
+    ],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "museum"
+    ],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3324
+  },
+  {
+   "ID": "e23",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 6,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "18:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [],
+    "avoid": [],
+    "must_see": [],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": []
+   },
+   "Ms": 3122
+  },
+  {
+   "ID": "e24",
+   "Lang": "en",
+   "Wrong": null,
+   "Got": {
+    "days": 2,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "castle",
+     "palace"
+    ],
+    "avoid": [],
+    "must_see": [
+     "Castel Sant'Angelo"
+    ],
+    "skip": [],
+    "morning": [],
+    "lunch": true,
+    "base": "",
+    "rain_days": [
+     1
+    ]
+   },
+   "Ms": 3610
+  },
+  {
+   "ID": "e25",
+   "Lang": "en",
+   "Wrong": [
+    "morning"
+   ],
+   "Got": {
+    "days": 1,
+    "start_date": "",
+    "day_start": "09:00",
+    "day_end": "19:00",
+    "budget": "medium",
+    "max_walk_minutes": 0,
+    "pace": "normal",
+    "interests": [
+     "park",
+     "viewpoint"
+    ],
+    "avoid": [
+     "zoo"
+    ],
+    "must_see": [],
+    "skip": [],
+    "morning": [
+     "park",
+     "viewpoint"
+    ],
+    "lunch": true,
+    "base": "Colosseum",
+    "rain_days": []
+   },
+   "Ms": 3872
+  }
+ ],
+ "stated_fields_accuracy": 0.9772727272727273,
+ "unstated_fields_kept_default": 0.9825783972125436
+}

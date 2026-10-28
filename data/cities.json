@@ -1,0 +1,16 @@
+{
+  "rome": {
+    "name": "Roma",
+    "country": "IT",
+    "timezone": "Europe/Rome",
+    "bbox": [41.87, 12.45, 41.93, 12.53],
+    "center": [41.8986, 12.4769]
+  },
+  "bucharest": {
+    "name": "București",
+    "country": "RO",
+    "timezone": "Europe/Bucharest",
+    "bbox": [44.41, 26.06, 44.47, 26.14],
+    "center": [44.4355, 26.1025]
+  }
+}

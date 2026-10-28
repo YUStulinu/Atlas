@@ -1,0 +1,20 @@
+{"id":"c01","lang":"ro","days":3,"today":1,"text":"plouă azi, mută obiectivele de exterior","gold":{"rain_days":[1]}}
+{"id":"c02","lang":"ro","days":3,"today":2,"text":"mâine plouă","gold":{"rain_days":[3]}}
+{"id":"c03","lang":"ro","days":2,"today":1,"text":"sari peste Pantheon, am fost deja","gold":{"skip":["Pantheon"]}}
+{"id":"c04","lang":"ro","days":2,"today":1,"text":"suntem obosiți, vrem un ritm mai lejer","gold":{"pace":"relaxed"}}
+{"id":"c05","lang":"ro","days":3,"today":2,"text":"adaugă Castel Sant'Angelo, vrem neapărat să-l vedem","gold":{"add":["Castel Sant'Angelo"]}}
+{"id":"c06","lang":"ro","days":2,"today":1,"text":"nu mai vrem să mergem mai mult de 10 minute între obiective","gold":{"max_walk_minutes":10}}
+{"id":"c07","lang":"ro","days":2,"today":1,"text":"terminăm azi mai devreme, la 16:00","gold":{"day_end":"16:00"}}
+{"id":"c08","lang":"ro","days":3,"today":1,"text":"s-a oprit ploaia, azi e senin","gold":{"dry_days":[1]}}
+{"id":"c09","lang":"ro","days":2,"today":1,"text":"fără biserici de acum înainte","gold":{"avoid":["church"]}}
+{"id":"c10","lang":"ro","days":2,"today":2,"text":"plouă azi și sari peste Villa Borghese","gold":{"rain_days":[2],"skip":["Villa Borghese"]}}
+{"id":"c11","lang":"en","days":3,"today":1,"text":"it's raining today, move the outdoor places","gold":{"rain_days":[1]}}
+{"id":"c12","lang":"en","days":3,"today":1,"text":"rain tomorrow","gold":{"rain_days":[2]}}
+{"id":"c13","lang":"en","days":2,"today":1,"text":"skip the Colosseum, the line is huge","gold":{"skip":["Colosseum"]}}
+{"id":"c14","lang":"en","days":2,"today":2,"text":"we're tired, fewer places please","gold":{"pace":"relaxed"}}
+{"id":"c15","lang":"en","days":3,"today":2,"text":"add the Vatican Museums","gold":{"add":["Vatican Museums"]}}
+{"id":"c16","lang":"en","days":2,"today":1,"text":"no more than 15 minutes walking between places from now on","gold":{"max_walk_minutes":15}}
+{"id":"c17","lang":"en","days":2,"today":1,"text":"we need to finish by 5pm today","gold":{"day_end":"17:00"}}
+{"id":"c18","lang":"en","days":3,"today":3,"text":"the rain stopped","gold":{"dry_days":[3]}}
+{"id":"c19","lang":"en","days":2,"today":1,"text":"let's do museums in the morning","gold":{"morning":["museum"]}}
+{"id":"c20","lang":"en","days":2,"today":1,"text":"we want to see as much as possible today","gold":{"pace":"packed"}}

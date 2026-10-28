@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  engine:
+    # The routing and planning engine: synthetic tests (opening hours, the hierarchy against Dijkstra,
+    # the day's rules, the solver against the exact optimum), then a real neighbourhood of Rome built
+    # from the committed fixture and checked end to end.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - name: Dependencies
+        run: bash scripts/fetch-deps.sh --no-llama
+      - name: Build
+        run: |
+          cmake -S engine -B engine/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build engine/build --config Release
+      - name: Tests
+        run: ctest --test-dir engine/build -C Release --output-on-failure
+      - name: A real neighbourhood (fixture)
+        run: |
+          bin=$(ls engine/build/Release/atlas-engine* engine/build/atlas-engine 2>/dev/null | head -1)
+          "$bin" build fixture --osm data/fixture --out engine/build/cities
+          "$bin" bench-routing fixture --cities engine/build/cities --pairs 200 | tee routing.json
+          grep -q '"wrong_distances":0' routing.json && grep -q '"wrong_paths":0' routing.json && grep -q '"matrix_wrong":0' routing.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: engine-${{ matrix.os }}
+          path: |
+            engine/build/Release/atlas-engine*
+            engine/build/atlas-engine
+            engine/build/cities
+
+  api:
+    # The service: constraints, names, candidates, replanning, calendar export, cache, weather — and a
+    # plan computed by the real engine on the fixture.
+    needs: engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27"
+          cache-dependency-path: api/go.sum
+      - uses: actions/download-artifact@v6
+        with:
+          name: engine-ubuntu-latest
+          path: engine/build
+      - name: Vet and test
+        working-directory: api
+        env:
+          ATLAS_TEST_ENGINE: ${{ github.workspace }}/engine/build/atlas-engine
+          ATLAS_TEST_CITIES: ${{ github.workspace }}/engine/build/cities
+        run: |
+          chmod +x "$ATLAS_TEST_ENGINE"
+          go vet ./...
+          go test ./...
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - working-directory: web
+        run: |
+          npm ci
+          npm run build
+          npm run lint
+
+# The evaluations (they need both cities' OpenStreetMap data and a GGUF model) run locally:
+# see README.md, "Results".

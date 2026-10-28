@@ -1,0 +1,15 @@
+{"id":"h01","lang":"ro","city":"bucharest","text":"Două zile în București, vreau parcuri și muzee, fără biserici, terminăm pe la 18","gold":{"days":2,"day_end":"18:00","interests":["park","museum"],"avoid":["church"]}}
+{"id":"h02","lang":"ro","city":"rome","text":"O zi la Roma cu bani puțini, începem la 8 dimineața","gold":{"budget":"low","day_start":"08:00"}}
+{"id":"h03","lang":"ro","city":"rome","text":"4 zile, ritm alert, vreau neapărat Fontana di Trevi, nu vreau galerii","gold":{"days":4,"pace":"packed","must_see":["Fontana di Trevi"],"avoid":["gallery"]}}
+{"id":"h04","lang":"ro","city":"bucharest","text":"O zi liniștită, cazați lângă Piața Romană, a doua jumătate de zi plouă","gold":{"pace":"relaxed","base":"Piața Romană","rain_days":[1]}}
+{"id":"h05","lang":"ro","city":"rome","text":"Trei zile, castele și palate, cel mult 500 de metri între obiective","gold":{"days":3,"interests":["castle","palace"],"max_walk_minutes":7}}
+{"id":"h06","lang":"ro","city":"rome","text":"Două zile, prima zi pe 10 mai 2027, mergem la Colosseum, fără ruine în rest","gold":{"days":2,"start_date":"2027-05-10","must_see":["Colosseum"],"avoid":["ruins"]}}
+{"id":"h07","lang":"ro","city":"bucharest","text":"O zi cu muzee dimineața, fără masa de prânz","gold":{"morning":["museum"],"lunch":false}}
+{"id":"h08","lang":"en","city":"rome","text":"Two easygoing days, churches and viewpoints, we're staying near Piazza Navona","gold":{"days":2,"pace":"relaxed","interests":["church","viewpoint"],"base":"Piazza Navona"}}
+{"id":"h09","lang":"en","city":"bucharest","text":"A day in Bucharest, cheap, no museums, at most 12 minutes walking between stops","gold":{"budget":"low","avoid":["museum"],"max_walk_minutes":12}}
+{"id":"h10","lang":"en","city":"rome","text":"Three days starting 2027-04-02, it rains on the last day, skip the Pantheon","gold":{"days":3,"start_date":"2027-04-02","rain_days":[3],"skip":["Pantheon"]}}
+{"id":"h11","lang":"en","city":"rome","text":"Six days, money is no object, we want to see everything we can","gold":{"days":6,"budget":"high","pace":"packed"}}
+{"id":"h12","lang":"en","city":"bucharest","text":"One day, parks in the morning and palaces after lunch, done by 5 pm","gold":{"morning":["park"],"interests":["park","palace"],"day_end":"17:00"}}
+{"id":"h13","lang":"en","city":"rome","text":"A day for the Roman Forum and the Capitoline Museums, start at 10","gold":{"must_see":["Roman Forum","Capitoline Museums"],"day_start":"10:00"}}
+{"id":"h14","lang":"en","city":"rome","text":"Weekend in Rome with a toddler, gentle pace, no ruins, half a kilometre max between places","gold":{"days":2,"pace":"relaxed","avoid":["ruins"],"max_walk_minutes":7}}
+{"id":"h15","lang":"en","city":"bucharest","text":"2 days, we hate churches and museums, love gardens","gold":{"days":2,"avoid":["church","museum"],"interests":["park"]}}

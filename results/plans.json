@@ -1,0 +1,86 @@
+{
+ "failures": null,
+ "must_see_planned": 1,
+ "places_per_day": 5.849056603773585,
+ "plans": 50,
+ "rules": {
+  "back at the base before the day ends": {
+   "checked": 106,
+   "ok": 106
+  },
+  "each place at most once in the trip": {
+   "checked": 620,
+   "ok": 620
+  },
+  "every walk between two places within the limit": {
+   "checked": 119,
+   "ok": 119
+  },
+  "lunch starts between 12:30 and 14:00": {
+   "checked": 99,
+   "ok": 99
+  },
+  "morning categories end by 13:00 (dry days)": {
+   "checked": 32,
+   "ok": 32
+  },
+  "no avoided category": {
+   "checked": 620,
+   "ok": 620
+  },
+  "no skipped place": {
+   "checked": 620,
+   "ok": 620
+  },
+  "rain days: indoor places only": {
+   "checked": 46,
+   "ok": 46
+  },
+  "replanned: back at the base before the day ends": {
+   "checked": 106,
+   "ok": 106
+  },
+  "replanned: each place at most once in the trip": {
+   "checked": 604,
+   "ok": 604
+  },
+  "replanned: every walk between two places within the limit": {
+   "checked": 108,
+   "ok": 108
+  },
+  "replanned: lunch starts between 12:30 and 14:00": {
+   "checked": 99,
+   "ok": 99
+  },
+  "replanned: morning categories end by 13:00 (dry days)": {
+   "checked": 15,
+   "ok": 15
+  },
+  "replanned: no avoided category": {
+   "checked": 539,
+   "ok": 539
+  },
+  "replanned: no skipped place": {
+   "checked": 539,
+   "ok": 539
+  },
+  "replanned: rain days: indoor places only": {
+   "checked": 235,
+   "ok": 235
+  },
+  "replanned: visits inside the day's hours": {
+   "checked": 604,
+   "ok": 604
+  },
+  "replanned: what was done before 11:00 stays as it was": {
+   "checked": 50,
+   "ok": 50
+  },
+  "visits inside the day's hours": {
+   "checked": 620,
+   "ok": 620
+  }
+ },
+ "solver_ms_median": 202.2879,
+ "walking_minutes_per_day": 114.35849056603773
+}

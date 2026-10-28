@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.svg text
+*.sha256 text eol=lf
+data/**/*.json text eol=lf

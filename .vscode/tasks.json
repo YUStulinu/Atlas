@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "fetch dependencies", "type": "shell", "command": "bash scripts/fetch-deps.sh", "problemMatcher": [] },
+    { "label": "fetch OpenStreetMap data", "type": "shell", "command": "bash scripts/fetch-osm.sh all", "problemMatcher": [] },
+    { "label": "build engine", "type": "shell", "command": "cmake -S engine -B engine/build && cmake --build engine/build --config Release", "group": "build", "problemMatcher": ["$msCompile"] },
+    { "label": "build cities", "type": "shell", "command": "engine/build/Release/atlas-engine build rome && engine/build/Release/atlas-engine build bucharest", "problemMatcher": [] },
+    { "label": "engine tests", "type": "shell", "command": "engine/build/Release/engine_tests", "group": "test", "problemMatcher": [] },
+    { "label": "Go tests", "type": "shell", "command": "go test ./...", "options": { "cwd": "${workspaceFolder}/api" }, "group": "test", "problemMatcher": ["$go"] },
+    { "label": "web (dev)", "type": "shell", "command": "npm run dev", "options": { "cwd": "${workspaceFolder}/web" }, "isBackground": true, "problemMatcher": [] },
+    { "label": "API", "type": "shell", "command": "go run ./cmd/atlas-api", "options": { "cwd": "${workspaceFolder}/api" }, "isBackground": true, "problemMatcher": [] }
+  ]
+}

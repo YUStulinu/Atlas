@@ -1,0 +1,9 @@
+{
+  "cmake.sourceDirectory": "${workspaceFolder}/engine",
+  "cmake.buildDirectory": "${workspaceFolder}/engine/build",
+  "C_Cpp.default.cppStandard": "c++17",
+  "go.toolsEnvVars": { "GOFLAGS": "" },
+  "gopls": { "build.directoryFilters": ["-web", "-engine", "-data", "-third_party"] },
+  "files.exclude": { "engine/build": true, "web/node_modules": true, "web/dist": true },
+  "search.exclude": { "data/osm": true, "data/cities": true, "third_party": true, "engine/build": true, "web/node_modules": true }
+}

@@ -1,0 +1,182 @@
+{
+ "exactly_right": 1,
+ "extra": 0,
+ "instructions": 10,
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "rows": [
+  {
+   "ID": "k01",
+   "Got": {
+    "rain_days": [
+     3
+    ],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "azi plouă torențial"
+  },
+  {
+   "ID": "k02",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "relaxed",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "suntem obosiți, mai încet"
+  },
+  {
+   "ID": "k03",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": [
+     "Galleria Borghese"
+    ],
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "renunțăm la Galleria Borghese, e plin"
+  },
+  {
+   "ID": "k04",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "16:30",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "terminăm azi la 16:30"
+  },
+  {
+   "ID": "k05",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [
+     2
+    ],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": [
+     "church"
+    ]
+   },
+   "OK": true,
+   "Note": "mâine nu mai plouă, iar de acum fără biserici"
+  },
+  {
+   "ID": "k06",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": [
+     "Spanish Steps"
+    ],
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "add the Spanish Steps please"
+  },
+  {
+   "ID": "k07",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "packed",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "we feel great, squeeze in more sights"
+  },
+  {
+   "ID": "k08",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": 8,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "no walks longer than 8 minutes from now on"
+  },
+  {
+   "ID": "k09",
+   "Got": {
+    "rain_days": [
+     3
+    ],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "it's going to pour tomorrow"
+  },
+  {
+   "ID": "k10",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [
+     "museum"
+    ],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "let's do the museums in the morning tomorrow"
+  }
+ ]
+}

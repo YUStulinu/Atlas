@@ -1,0 +1,356 @@
+{
+ "exactly_right": 1,
+ "extra": 0,
+ "instructions": 20,
+ "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+ "rows": [
+  {
+   "ID": "c01",
+   "Got": {
+    "rain_days": [
+     1
+    ],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "plouă azi, mută obiectivele de exterior"
+  },
+  {
+   "ID": "c02",
+   "Got": {
+    "rain_days": [
+     3
+    ],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "mâine plouă"
+  },
+  {
+   "ID": "c03",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": [
+     "Pantheon"
+    ],
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "sari peste Pantheon, am fost deja"
+  },
+  {
+   "ID": "c04",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "relaxed",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "suntem obosiți, vrem un ritm mai lejer"
+  },
+  {
+   "ID": "c05",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": [
+     "Castel Sant'Angelo"
+    ],
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "adaugă Castel Sant'Angelo, vrem neapărat să-l vedem"
+  },
+  {
+   "ID": "c06",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": 10,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "nu mai vrem să mergem mai mult de 10 minute între obiective"
+  },
+  {
+   "ID": "c07",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "16:00",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "terminăm azi mai devreme, la 16:00"
+  },
+  {
+   "ID": "c08",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [
+     1
+    ],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "s-a oprit ploaia, azi e senin"
+  },
+  {
+   "ID": "c09",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": [
+     "church"
+    ]
+   },
+   "OK": true,
+   "Note": "fără biserici de acum înainte"
+  },
+  {
+   "ID": "c10",
+   "Got": {
+    "rain_days": [
+     2
+    ],
+    "dry_days": [],
+    "skip": [
+     "Villa Borghese"
+    ],
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "plouă azi și sari peste Villa Borghese"
+  },
+  {
+   "ID": "c11",
+   "Got": {
+    "rain_days": [
+     1
+    ],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "it's raining today, move the outdoor places"
+  },
+  {
+   "ID": "c12",
+   "Got": {
+    "rain_days": [
+     2
+    ],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "rain tomorrow"
+  },
+  {
+   "ID": "c13",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": [
+     "Colosseum"
+    ],
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "skip the Colosseum, the line is huge"
+  },
+  {
+   "ID": "c14",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "relaxed",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "we're tired, fewer places please"
+  },
+  {
+   "ID": "c15",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": [
+     "Vatican Museums"
+    ],
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "add the Vatican Museums"
+  },
+  {
+   "ID": "c16",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": 15,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "no more than 15 minutes walking between places from now on"
+  },
+  {
+   "ID": "c17",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "17:00",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "we need to finish by 5pm today"
+  },
+  {
+   "ID": "c18",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [
+     3
+    ],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "the rain stopped"
+  },
+  {
+   "ID": "c19",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [
+     "museum"
+    ],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "let's do museums in the morning"
+  },
+  {
+   "ID": "c20",
+   "Got": {
+    "rain_days": [],
+    "dry_days": [],
+    "skip": null,
+    "add": null,
+    "pace": "packed",
+    "max_walk_minutes": -1,
+    "day_end": "",
+    "morning": [],
+    "avoid": []
+   },
+   "OK": true,
+   "Note": "we want to see as much as possible today"
+  }
+ ]
+}

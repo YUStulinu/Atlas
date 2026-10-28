@@ -1,0 +1,351 @@
+# Atlas
+
+A walking-trip planner that takes real constraints seriously. You say what you want, in Romanian or
+English ("3 zile în Roma, muzee dimineața, maxim 20 de minute de mers între obiective"), and Atlas
+plans the days:
+
+- **opening hours** from OpenStreetMap, on the actual dates of the trip;
+- **real walking times** on the city's streets, from its own routing engine;
+- **your rules**: the longest walk between two places, museums in the morning, a lunch break,
+  must-sees, places and kinds of places to leave out, rainy days indoors.
+
+The plan is shown on a map and exports to your calendar. On the way you can say what changed
+("plouă azi", "skip the Pantheon", "we're tired"): what you already did stays, and the rest of
+the day is planned again from where you are.
+
+A local language model (llama.cpp) reads the requests; no account, no API key, and nothing leaves
+the computer except the map tiles (and, if you turn it on, a weather forecast).
+
+| A plan for two days in Rome | The same plan after "plouă azi" at 11:00 |
+|---|---|
+| ![Plan](docs/plan.png) | ![Replanned](docs/replan.png) |
+
+## How it works
+
+```
+"2 zile, muzee dimineața,        ┌──────────────────────── atlas-api (Go) ────────────────────────┐
+ maxim 15 minute de mers"  ───►  │ llama-server (Qwen2.5-7B) → constraints (JSON schema)           │
+                                 │ checks: names must be in the text, distances → minutes, dates   │
+ React + MapLibre  ◄──────────►  │ candidates: categories, interests, budget, skip/avoid, must-see  │
+ (map, days, replan, .ics)       │ cache (LRU + disk), plans on disk, .ics, Open-Meteo (optional)   │
+                                 └─────────────── JSON lines over stdin/stdout ───────────────────┘
+                                                              │
+                                 ┌───────────────── atlas-engine (C++) ───────────────────────────┐
+                                 │ walking graph from OSM → contraction hierarchy                  │
+                                 │ opening_hours parser → time windows on the trip's dates         │
+                                 │ travel-time matrix (many-to-many) → TOPTW solver (ILS)          │
+                                 │ walking routes for the map                                      │
+                                 └─────────────────────────────────────────────────────────────────┘
+```
+
+| Part | Language | Where |
+|---|---|---|
+| Routing (contraction hierarchies), opening hours, the planning solver, benchmarks | C++20 | [engine/](engine/) |
+| Service: language model, constraints, candidates, replanning, calendar, cache, weather; evaluation | Go | [api/](api/) |
+| Web app: map, days, editing and replanning | TypeScript (React, MapLibre) | [web/](web/) |
+
+### The street network and routing
+
+[scripts/fetch-osm.sh](scripts/fetch-osm.sh) downloads each city's streets and places from the
+Overpass API **as they were on 1 October 2026** (dated "attic" queries), in tiles, so the same
+command always gives the same data. Each file is normalised (the server's timestamp and version
+removed, elements sorted) and checked against its SHA-256 in [data/osm.sha256](data/osm.sha256).
+
+`atlas-engine build` turns the ways into a walking graph:
+
+- walking speed 1.3 m/s;
+- steps count 1.6×, primary and secondary roads 1.15×, tertiary 1.05×;
+- motorways, trunk roads, platforms and ways closed to walkers (`access` or `foot` private/no) are
+  left out;
+- only the largest connected component is kept.
+
+It then builds a **contraction hierarchy**:
+
+- nodes are contracted in edge-difference order with lazy updates;
+- witness searches are bounded;
+- a query is a bidirectional upward search;
+- a whole travel-time matrix comes from buckets (many-to-many);
+- shortcuts are unpacked into street geometry for the map.
+
+### Places and opening hours
+
+Places are the city's sights (museums, galleries, churches, ruins, palaces, castles, viewpoints,
+parks, monuments, attractions, the zoo), plus restaurants and cafés for lunch:
+
+- **Value.** A sight's value grows with how known it is: names in other languages, a Wikidata or
+  Wikipedia link, a heritage listing.
+- **Visit time.** The time a visit takes depends on the kind of place; famous museums get longer.
+- **Duplicates.** The same place mapped twice (same name within 150 m) is kept once.
+
+The `opening_hours` parser covers the syntax places actually use:
+- day and month ranges;
+- specific dates (`Dec 24,31`, `Jan 01 off`);
+- several time ranges;
+- times after midnight;
+- open ends (`17:30+`);
+- additive groups (`Mo-Fr 10:00-18:00, Sa 10:00-14:00`);
+- `sunrise`/`sunset`.
+
+Public-holiday rules are skipped. A value outside this subset counts as unknown: the planner then
+assumes 09:00–18:00 and says so.
+
+### Planning
+
+A day is an orienteering problem with time windows (TOPTW): choose and order the visits so the
+day is worth the most. Every rule is checked when a day is timed:
+
+- visits start and end inside opening hours;
+- the walk between two places is within your limit (the walk from your hotel is not limited);
+- lunch starts between 12:30 and 14:00 and lasts an hour;
+- museums (or whatever you asked for) end by 13:00 in the morning, except on rainy days;
+- on rainy days, indoor places only;
+- you are back at your base before the day ends;
+- at most 4, 6 or 10 places a day, for a relaxed, normal or packed pace.
+
+The solver is an iterated local search, after Vansteenwegen et al. (2009):
+- **insertion** by value² / added time;
+- **2-opt** within days;
+- **swaps** of a planned visit for a better unplanned one;
+- a **shake** that removes a run of visits and lets insertion rebuild.
+
+Must-sees carry a large bonus and the shake never removes them. A must-see that does not fit is
+reported with the reason: closed on all the days, outdoors with rain on the days it is open, or
+no room with the other rules.
+
+**Replanning** keeps the stops that end before "now" and plans the rest of the day from the last
+place reached. The first walk from there is between two places, so the limit applies to it, and
+the day still ends at your base. Later days are planned again with the new constraints.
+
+### Reading a request
+
+The language model (Qwen2.5-7B-Instruct, Q4_K_M, on llama.cpp) answers in a JSON schema: days,
+dates, hours, budget, walking limit, pace, interests, categories to avoid, must-sees, places to
+skip, morning categories, lunch, base, rainy days. A replanning instruction becomes a smaller
+"change" in the same way.
+
+The model is good at reading and bad at arithmetic and at leaving things alone, so the service
+checks its answer against the text:
+- **Names.** A place it names must appear in the request: Romanian endings are allowed
+  ("Pantheonul" names the Pantheon), but a description like "outdoor sights" is dropped.
+- **Avoided categories.** A category to avoid must be spoken of in the request ("fără biserici").
+- **Distances.** A limit given as a distance ("max 1 km", "500 de metri", "a mile") is turned into
+  minutes in code.
+- **Dates.** A date without a year is the next such date (the model tends to invent a past year).
+
+## Results
+
+Measured on a laptop with an RTX 2060 (6 GB) and the data of 1 October 2026. Every number below
+is in [results/](results/).
+
+### The cities
+
+| | Rome | Bucharest |
+|---|---|---|
+| Area | 41.87–41.93 N, 12.45–12.53 E (the centre, Vatican to Termini) | 44.41–44.47 N, 26.06–26.14 E (the centre) |
+| Walking graph | 145,698 nodes, 164,727 edges | 57,153 nodes, 64,775 edges |
+| Contraction hierarchy | 185,295 shortcuts, built in 3.9 s | 71,727 shortcuts, 1.1 s |
+| Places | 3,975, of them 1,314 sights | 1,441, of them 403 sights |
+| Sights with opening hours in OSM | 172 (13%) | 77 (19%) |
+| …of those, parsed | 140 (81%) | 68 (88%) |
+
+Most sights have no opening hours in OpenStreetMap. For them the planner assumes 09:00–18:00
+and the app says so on each stop.
+
+### Routing (1,000 random pairs per city, against plain Dijkstra)
+
+| | Rome | Bucharest |
+|---|---|---|
+| Wrong distances / wrong paths | **0 / 0** | **0 / 0** |
+| One query, median | 213 µs (Dijkstra: 16.0 ms, 75× slower) | 91 µs (Dijkstra: 4.7 ms, 52×) |
+| A 60×60 travel-time matrix | 17.9 ms (60 Dijkstras: 889 ms); 0 wrong cells | 6.8 ms (287 ms); 0 wrong cells |
+
+### The solver
+
+On 50 single days per city, the ILS solver is compared with the proven optimum, computed by
+dynamic programming over subsets:
+- each day has 14 real sights near a random point, with their real hours on a Wednesday in
+  November;
+- walking limits are 10, 15, 20 minutes or none.
+
+On top of that, 10 instances of three days with 60 candidates and lunch breaks per city are too
+big for the exact method, so the solver is compared with greedy insertion.
+
+| | Rome | Bucharest |
+|---|---|---|
+| Single days: ILS optimal | **98%** (mean gap 0.06%, worst 3.1%) | **96%** (mean gap 0.08%, worst 3.8%) |
+| Single days: greedy optimal | 62% (mean gap 2.3%) | 56% (mean gap 4.3%) |
+| Single days: time (ILS / exact) | 7 ms / 8 ms | 6 ms / 4 ms |
+| Three days: ILS over greedy | +5.5% value, 0.69 s | +41% value, 0.38 s |
+| Plans breaking a rule | 0 | 0 |
+
+Two bugs these benchmarks found are fixed:
+- **Rule-breaking plans.** The shake could remove a visit whose two neighbours were then too far
+  apart for the walking limit, and the plan kept that gap. Now the cut goes on until the day is
+  feasible.
+- **Stuck on one cluster.** With a walking limit the places form clusters, and the search kept
+  rebuilding the first one it found: the worst Bucharest day was 46% below the optimum. Now and
+  then a day restarts from a random seed visit. The worst gap fell to 3.8%, and the optimum share
+  rose from 86% to 96%.
+
+On Bucharest's three-day instances greedy does badly: the sights are sparse, and greedy fills
+the mornings with what is near.
+
+### The planner's rules (50 plans, then the same plans replanned)
+
+The 50 bench requests (35 in Rome, 15 in Bucharest) were planned from their reference
+constraints, starting on Tuesday 3 November 2026. Then each was **replanned** at 11:00 on day 1,
+with rain that day and the next place dropped.
+
+Every rule is checked again from the returned plan, not from the solver's own bookkeeping:
+
+| Rule | Plans | Replanned |
+|---|---|---|
+| visits inside the day's hours | 620/620 | 609/609 |
+| every walk between two places within the limit | 119/119 | 113/113 |
+| lunch starts between 12:30 and 14:00 | 99/99 | 99/99 |
+| morning categories end by 13:00 (dry days) | 32/32 | 15/15 |
+| rain days: indoor places only | 46/46 | 237/237 |
+| no avoided category, no skipped place | 620/620 | 541/541 |
+| each place at most once in the trip | 620/620 | 609/609 |
+| back at the base before the day ends | 106/106 | 106/106 |
+| what was done before 11:00 stays as it was | | 50/50 |
+
+All 14 must-sees were planned. A plan has 5.8 places and 114 minutes of walking per day, and the
+solver takes 202 ms per plan (median).
+
+### Reading requests (Qwen2.5, Q4_K_M)
+
+The bench has 50 requests (25 Romanian, 25 English) with reference constraints
+([bench/requests.jsonl](bench/requests.jsonl)). Each request is scored on every field: the
+fields it states, and the fields it does not state, which must keep their defaults. Names count
+as right when they lead to the same place.
+
+The prompts and checks were tuned on this set. So a **held-out** set was written afterwards and
+never used for tuning: 15 requests and 10 replanning instructions, with other phrasings and
+places ([bench/requests-heldout.jsonl](bench/requests-heldout.jsonl),
+[bench/replans-heldout.jsonl](bench/replans-heldout.jsonl)).
+
+| | 7B, main set | 7B, held-out | 3B, main set | 3B, held-out |
+|---|---|---|---|---|
+| Requests read entirely right | **0.74** (ro 0.68, en 0.80) | **0.73** (ro 0.57, en 0.88) | 0.38 | 0.47 |
+| Stated fields right | 0.977 | 0.979 | 0.881 | 0.938 |
+| Unstated fields left at their default | 0.983 | 0.977 | 0.953 | 0.949 |
+| Replanning instructions read exactly right | **20/20** | **9/10** | 12/20 | 6/10 |
+| Time per request (median) | 3.4 s | 3.4 s | 2.0 s | 2.0 s |
+
+The first version reached 0.06 on requests and 3/20 on instructions. The model filled every field
+it was not told about with a guess: a 25-minute walking limit, museums in the morning, whole
+lists of categories to avoid. It also could not convert distances, and it gave dates without a
+year the year 2023.
+
+Explicit defaults with three examples in the prompts, plus the checks against the text (above),
+brought it to 0.74 and 20/20. The held-out set shows the gain carries over.
+
+What is still wrong:
+- **Interests.** The model adds interests for places the request only names ("I want to see the
+  Palace of the Parliament" → palaces).
+- **Calm requests.** It sometimes reads a calm request as a normal pace.
+- **Partial rain.** "a doua jumătate de zi plouă" (rain in the afternoon) is not read as a rainy
+  day.
+
+The 3B model is about 40% faster but reads requests much worse, so 7B is the default.
+
+### Limits
+
+- **Opening hours** are only as good as OpenStreetMap's. Most sights have none, and holidays are
+  not known.
+- **Squares and districts** ("Piața Unirii", "the old town") are not among the places. As a
+  starting point they fall back to the city centre, and the app says so.
+- **Walking times** come from the street network and a fixed speed. There are no traffic lights,
+  slopes or crowds.
+- **Weather** comes from what you say. The optional Open-Meteo check only suggests which days
+  look rainy.
+
+## Tests
+
+| What | Where |
+|---|---|
+| Opening hours (ranges, dates, additive groups, past midnight, months), the hierarchy against Dijkstra on a grid, every rule of a day, the solver against the exact optimum, multi-day plans with lunch and a walking limit keep every rule, a resumed day's first walk, must-sees, place classes | [engine/tests/engine_tests.cpp](engine/tests/engine_tests.cpp) (`ctest`) |
+| Constraints and their checks (names in the text, distances, dates, categories), finding places by name (Romanian endings), candidates, extraction and replanning with a scripted model, the calendar file | [api/internal/plan/plan_test.go](api/internal/plan/plan_test.go) |
+| A real neighbourhood of Rome, end to end: the engine plans two days (lunch, rain, a walking limit, museums in the morning, a must-see), then a stop is skipped on the way and the rest is replanned | [api/internal/plan/engine_test.go](api/internal/plan/engine_test.go) |
+| The cache, the weather client | `go test ./...` in `api/` |
+| The web app type-checks, builds and lints | `npm run build`, `npm run lint` in `web/` |
+
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)):
+- builds and tests the engine on Linux and Windows;
+- builds the committed neighbourhood of Rome ([data/fixture](data/fixture)) and checks its routing
+  against Dijkstra;
+- runs the Go tests against that engine;
+- builds the web app.
+
+The evaluations need both cities' data and a GGUF model, so they run locally.
+
+## Using it
+
+Requirements:
+- a C++20 compiler and CMake;
+- Go 1.27;
+- Node 24;
+- Python 3 (for the data script);
+- a GGUF model. Qwen2.5-7B-Instruct Q4_K_M was best here; the 3B one runs on smaller GPUs but
+  reads requests much worse (see the results).
+
+```bash
+bash scripts/fetch-deps.sh                 # nlohmann/json, llama.cpp server (CUDA on Windows; --cpu without an NVIDIA GPU)
+bash scripts/fetch-osm.sh all              # Rome and Bucharest as on 2026-10-01; slow (the public Overpass servers are busy)
+cmake -S engine -B engine/build && cmake --build engine/build --config Release
+engine/build/Release/atlas-engine build rome
+engine/build/Release/atlas-engine build bucharest
+cd web && npm ci && npm run build && cd ..
+cd api && go build -o ../bin/ ./cmd/... && cd ..
+```
+
+On Linux the engine is `engine/build/atlas-engine`. Start the model, then the service, each in its
+own terminal:
+
+```bash
+third_party/llama/llama-server -m /path/to/Qwen2.5-7B-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 8721 -ngl 99 -c 8192
+```
+
+```bash
+cd api && ../bin/atlas-api
+```
+
+Open http://127.0.0.1:8720. Settings are environment variables:
+
+| Variable | Default | |
+|---|---|---|
+| `ATLAS_LLM` | `http://127.0.0.1:8721` | the llama.cpp server |
+| `ATLAS_MODEL` | `Qwen2.5-7B-Instruct-Q4_K_M` | the model's name (cache key) |
+| `ATLAS_WEATHER` | off | `1` lets the app ask Open-Meteo for the forecast: the only call to the internet besides the map tiles |
+| `ATLAS_ADDR` | `127.0.0.1:8720` | where the service listens |
+| `ATLAS_DATA`, `ATLAS_ENGINE`, `ATLAS_WEB` | `../data`, the built engine, `../web/dist` | |
+
+**The evaluations** (with the model server running):
+
+```bash
+engine/build/Release/atlas-engine bench-routing rome --pairs 1000
+engine/build/Release/atlas-engine bench-solver rome
+cd api
+../bin/atlas-eval -model Qwen2.5-7B-Instruct-Q4_K_M extract              # bench/requests.jsonl
+../bin/atlas-eval -model Qwen2.5-7B-Instruct-Q4_K_M replan               # bench/replans.jsonl
+../bin/atlas-eval -set heldout -model Qwen2.5-7B-Instruct-Q4_K_M extract # bench/*-heldout.jsonl
+../bin/atlas-eval plans                                                  # no model: the planner's rules
+```
+
+Results go to [results/](results/). The screenshots come from
+`node scripts/screenshots.mjs` with the app running.
+
+## Licenses
+
+The code is MIT ([LICENSE](LICENSE)). Its dependencies and data come under their own licenses:
+
+| Component | License |
+|---|---|
+| OpenStreetMap data (the fixture, and what the scripts download) | © OpenStreetMap contributors, ODbL 1.0 |
+| Map tiles | OpenFreeMap, © OpenMapTiles, data © OpenStreetMap |
+| llama.cpp | MIT |
+| nlohmann/json | MIT |
+| MapLibre GL JS | BSD-3-Clause |
+| React | MIT |
+| The Qwen2.5 models | Qwen license; 3B: research license, not for commercial use |
