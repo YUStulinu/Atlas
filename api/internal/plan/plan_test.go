@@ -213,7 +213,7 @@ func TestGrounding(t *testing.T) {
 		t.Errorf("mentioned: %v", got)
 	}
 	ch := Change{RainDays: []int{2, 9}, DryDays: []int{2, 3}, Skip: []string{"outdoor sights"}, DayEnd: "25:00", MaxWalkMinutes: -7}
-	ch.ground("it rains today", 3)
+	ch.Ground("it rains today", 3)
 	if !slices.Equal(ch.RainDays, []int{2}) || !slices.Equal(ch.DryDays, []int{3}) || ch.Skip != nil || ch.DayEnd != "" || ch.MaxWalkMinutes != -1 {
 		t.Errorf("ground: %+v", ch)
 	}
@@ -258,7 +258,7 @@ func TestStatedMinutes(t *testing.T) {
 		t.Error("two numbers: none")
 	}
 	ch := Change{MaxWalkMinutes: 60, Avoid: []string{"church", "attraction"}}
-	ch.ground("max 10 minutes on foot from now, no more churches", 3)
+	ch.Ground("max 10 minutes on foot from now, no more churches", 3)
 	if ch.MaxWalkMinutes != 10 || !slices.Equal(ch.Avoid, []string{"church"}) {
 		t.Errorf("ground: %+v", ch)
 	}
@@ -275,5 +275,56 @@ func TestUpcoming(t *testing.T) {
 		if got := Upcoming(c[0], c[1], today); got != c[2] {
 			t.Errorf("%s %q: %s, want %s", c[0], c[1], got, c[2])
 		}
+	}
+}
+
+// Constraints written by someone else (an AI agent through the command line) are grounded in the
+// request the same way, and every change is reported.
+func TestGroundReportsWhatItChanged(t *testing.T) {
+	c := Constraints{Days: 1, MaxWalkMinutes: 15, MustSee: []string{"Pantheon", "Eiffel Tower"}, Avoid: []string{"church", "park"}}
+	notes := c.Ground("one day, the Pantheonul for sure, no churches, at most 1 km between sights")
+	if !slices.Equal(c.MustSee, []string{"Pantheon"}) || !slices.Equal(c.Avoid, []string{"church"}) || c.MaxWalkMinutes != 13 {
+		t.Fatalf("grounded: %+v", c)
+	}
+	if len(notes) != 3 {
+		t.Fatalf("one note per change (Eiffel Tower, park, 15 -> 13): %q", notes)
+	}
+}
+
+// The checker reads the plan as returned: a must-see in an avoided category is not a broken rule,
+// any other avoided place is.
+func TestCheckMustSeeBeatsAvoid(t *testing.T) {
+	city := testCity()
+	pantheon, trevi := 2, 3
+	it := &Itinerary{Constraints: Constraints{DayStart: "09:00", DayEnd: "19:00", Avoid: []string{"church", "attraction"}, MustSee: []string{"Pantheon"}},
+		Days: []Day{{BackAt: "18:00", Stops: []Stop{
+			{Stop: engine.Stop{Place: &pantheon, Start: "09:30", End: "10:00"}},
+			{Stop: engine.Stop{Place: &trevi, Start: "10:10", End: "10:30"}},
+		}}}}
+	var broken []string
+	for _, r := range Check(it, city) {
+		if !r.OK {
+			broken = append(broken, r.Detail)
+		}
+	}
+	if !slices.Equal(broken, []string{"Fontana di Trevi (attraction)"}) {
+		t.Fatalf("broken: %q", broken)
+	}
+}
+
+// A change names a place differently from the plan: skipping "Colosseo" drops the must-see
+// "Colosseum", adding "Trevi Fountain" undoes skipping "Fontana di Trevi".
+func TestChangeMatchesPlacesNotSpellings(t *testing.T) {
+	p, _ := planner(nil)
+	it, err := p.PlanConstraints("rome", Constraints{Days: 1, MustSee: []string{"Colosseum"}, Skip: []string{"Fontana di Trevi"}}, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	it, err = p.Edit(it.ID, Change{Skip: []string{"Colosseo"}, Add: []string{"Trevi Fountain"}, MaxWalkMinutes: -1}, 0, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(it.Constraints.MustSee, []string{"Trevi Fountain"}) || !slices.Equal(it.Constraints.Skip, []string{"Colosseo"}) {
+		t.Fatalf("must-see %q, skip %q", it.Constraints.MustSee, it.Constraints.Skip)
 	}
 }

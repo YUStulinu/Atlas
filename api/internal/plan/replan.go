@@ -25,7 +25,7 @@ type Change struct {
 	Avoid          []string `json:"avoid"`            // added
 }
 
-func changeSchema() map[string]any {
+func ChangeSchema() map[string]any {
 	days := map[string]any{"type": "array", "items": map[string]any{"type": "integer", "minimum": 1, "maximum": 7}}
 	names := map[string]any{"type": "array", "items": map[string]any{"type": "string"}}
 	cats := map[string]any{"type": "array", "items": enum(Categories)}
@@ -74,6 +74,7 @@ func (p *Planner) Replan(ctx context.Context, id, instruction string, day int, n
 		return nil, err
 	}
 	Apply(c, *ch)
+	city.Settle(c, *ch)
 	it.History = append(it.History, instruction)
 	return p.continueFrom(city, it, day, now)
 }
@@ -81,7 +82,7 @@ func (p *Planner) Replan(ctx context.Context, id, instruction string, day int, n
 // ExtractChange asks the model what an instruction changes, on a trip of `days` days where today
 // is day `today` (1-based).
 func ExtractChange(ctx context.Context, m llm.Model, days, today int, instruction string) (*Change, error) {
-	out, err := m.JSON(ctx, fmt.Sprintf(changeSystem, days, today, today, today+1), "Change: "+instruction, changeSchema())
+	out, err := m.JSON(ctx, fmt.Sprintf(changeSystem, days, today, today, today+1), "Change: "+instruction, ChangeSchema())
 	if err != nil {
 		return nil, err
 	}
@@ -89,13 +90,13 @@ func ExtractChange(ctx context.Context, m llm.Model, days, today int, instructio
 	if err := json.Unmarshal([]byte(out), &ch); err != nil {
 		return nil, fmt.Errorf("the model's answer is not valid: %w", err)
 	}
-	ch.ground(instruction, days)
+	ch.Ground(instruction, days)
 	return &ch, nil
 }
 
-// ground drops what a model may invent: names that are not in the instruction, days outside the
+// Ground drops what a model may invent: names that are not in the instruction, days outside the
 // trip, a day both rainy and dry, a bad time.
-func (ch *Change) ground(instruction string, days int) {
+func (ch *Change) Ground(instruction string, days int) {
 	ch.Skip, ch.Add = mentioned(ch.Skip, instruction), mentioned(ch.Add, instruction)
 	ch.Avoid = slices.DeleteFunc(ch.Avoid, func(cat string) bool { return !categoryMentioned(cat, instruction) })
 	if ch.MaxWalkMinutes > 0 {
@@ -159,7 +160,26 @@ func (p *Planner) Edit(id string, ch Change, day int, now string) (*Itinerary, e
 		return nil, err
 	}
 	Apply(&it.Constraints, ch)
+	p.Cities[it.City].Settle(&it.Constraints, ch)
 	return p.continueFrom(p.Cities[it.City], it, day, now)
+}
+
+// Settle finishes Apply where names differ but the place is the same: a skipped "Colosseo" is no
+// longer the must-see "Colosseum", and an added place is no longer skipped under another name.
+func (city *City) Settle(c *Constraints, ch Change) {
+	same := func(a string) func(string) bool {
+		pa := city.Find(a)
+		return func(b string) bool {
+			pb := city.Find(b)
+			return pa != nil && pb != nil && pa.ID == pb.ID
+		}
+	}
+	for _, n := range ch.Skip {
+		c.MustSee = slices.DeleteFunc(c.MustSee, same(n))
+	}
+	for _, n := range ch.Add {
+		c.Skip = slices.DeleteFunc(c.Skip, same(n))
+	}
 }
 
 func (p *Planner) continueFrom(city *City, it *Itinerary, day int, now string) (*Itinerary, error) {

@@ -24,7 +24,7 @@
    "checked": 32,
    "ok": 32
   },
-  "no avoided category": {
+  "no avoided category (must-sees excepted)": {
    "checked": 620,
    "ok": 620
   },
@@ -36,41 +36,45 @@
    "checked": 46,
    "ok": 46
   },
+  "replanned: a must-see left out is reported with a reason": {
+   "checked": 6,
+   "ok": 6
+  },
   "replanned: back at the base before the day ends": {
    "checked": 106,
    "ok": 106
   },
   "replanned: each place at most once in the trip": {
-   "checked": 604,
-   "ok": 604
+   "checked": 606,
+   "ok": 606
   },
   "replanned: every walk between two places within the limit": {
-   "checked": 108,
-   "ok": 108
+   "checked": 110,
+   "ok": 110
   },
   "replanned: lunch starts between 12:30 and 14:00": {
    "checked": 99,
    "ok": 99
   },
   "replanned: morning categories end by 13:00 (dry days)": {
-   "checked": 15,
-   "ok": 15
+   "checked": 14,
+   "ok": 14
   },
-  "replanned: no avoided category": {
-   "checked": 539,
-   "ok": 539
+  "replanned: no avoided category (must-sees excepted)": {
+   "checked": 540,
+   "ok": 540
   },
   "replanned: no skipped place": {
-   "checked": 539,
-   "ok": 539
+   "checked": 540,
+   "ok": 540
   },
   "replanned: rain days: indoor places only": {
-   "checked": 235,
-   "ok": 235
+   "checked": 236,
+   "ok": 236
   },
   "replanned: visits inside the day's hours": {
-   "checked": 604,
-   "ok": 604
+   "checked": 606,
+   "ok": 606
   },
   "replanned: what was done before 11:00 stays as it was": {
    "checked": 50,
@@ -81,6 +85,6 @@
    "ok": 620
   }
  },
- "solver_ms_median": 202.2879,
- "walking_minutes_per_day": 114.35849056603773
+ "solver_ms_median": 189.9792,
+ "walking_minutes_per_day": 114.34905660377359
 }

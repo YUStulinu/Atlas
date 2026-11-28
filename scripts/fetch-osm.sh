@@ -14,7 +14,12 @@ mkdir -p "$out"
 DATE="2026-10-01T00:00:00Z"
 UA="Atlas/0.1 (https://github.com/YUStulinu/Atlas)"
 SERVERS=("https://overpass-api.de/api/interpreter" "https://overpass.private.coffee/api/interpreter")
-PY="$(command -v python3 || command -v python)"
+# A Python that runs (on Windows "python3" may be the Store's placeholder, which only prints a hint).
+PY=""
+for c in python3 python; do
+  if "$c" -c "" >/dev/null 2>&1; then PY="$c"; break; fi
+done
+[ -n "$PY" ] || { echo "Python 3 is needed" >&2; exit 1; }
 
 known() { grep -q "  $1\$" "$root/data/osm.sha256" 2>/dev/null; }
 check() { (cd "$out" && grep "  $1\$" "$root/data/osm.sha256" | sha256sum -c - >/dev/null 2>&1); }

@@ -200,18 +200,23 @@ Every rule is checked again from the returned plan, not from the solver's own bo
 
 | Rule | Plans | Replanned |
 |---|---|---|
-| visits inside the day's hours | 620/620 | 609/609 |
-| every walk between two places within the limit | 119/119 | 113/113 |
+| visits inside the day's hours | 620/620 | 606/606 |
+| every walk between two places within the limit | 119/119 | 110/110 |
 | lunch starts between 12:30 and 14:00 | 99/99 | 99/99 |
-| morning categories end by 13:00 (dry days) | 32/32 | 15/15 |
-| rain days: indoor places only | 46/46 | 237/237 |
-| no avoided category, no skipped place | 620/620 | 541/541 |
-| each place at most once in the trip | 620/620 | 609/609 |
+| morning categories end by 13:00 (dry days) | 32/32 | 14/14 |
+| rain days: indoor places only | 46/46 | 236/236 |
+| no avoided category (a named must-see excepted), no skipped place | 620/620 | 540/540 |
+| each place at most once in the trip | 620/620 | 606/606 |
 | back at the base before the day ends | 106/106 | 106/106 |
+| a must-see left out is reported with its reason | | 6/6 |
 | what was done before 11:00 stays as it was | | 50/50 |
 
 All 14 must-sees were planned. A plan has 5.8 places and 114 minutes of walking per day, and the
-solver takes 202 ms per plan (median).
+solver takes 190 ms per plan (median). The solver has a time limit, so the replanned counts move
+by a few stops from run to run.
+
+The must-see rule found a bug: a change that skipped "Colosseo" left the must-see "Colosseum" in
+place, so the plan dropped it without a word. A change now matches places, not spellings.
 
 ### Reading requests (Qwen2.5, Q4_K_M)
 
@@ -258,6 +263,8 @@ The 3B model is about 40% faster but reads requests much worse, so 7B is the def
   starting point they fall back to the city centre, and the app says so.
 - **Walking times** come from the street network and a fixed speed. There are no traffic lights,
   slopes or crowds.
+- **The same building twice.** OpenStreetMap sometimes maps a building and the museum inside it
+  as two places (the Palais du Louvre and the Musée du Louvre), and both can be planned.
 - **Weather** comes from what you say. The optional Open-Meteo check only suggests which days
   look rainy.
 
@@ -268,6 +275,7 @@ The 3B model is about 40% faster but reads requests much worse, so 7B is the def
 | Opening hours (ranges, dates, additive groups, past midnight, months), the hierarchy against Dijkstra on a grid, every rule of a day, the solver against the exact optimum, multi-day plans with lunch and a walking limit keep every rule, a resumed day's first walk, must-sees, place classes | [engine/tests/engine_tests.cpp](engine/tests/engine_tests.cpp) (`ctest`) |
 | Constraints and their checks (names in the text, distances, dates, categories), finding places by name (Romanian endings), candidates, extraction and replanning with a scripted model, the calendar file | [api/internal/plan/plan_test.go](api/internal/plan/plan_test.go) |
 | A real neighbourhood of Rome, end to end: the engine plans two days (lunch, rain, a walking limit, museums in the morning, a must-see), then a stop is skipped on the way and the rest is replanned | [api/internal/plan/engine_test.go](api/internal/plan/engine_test.go) |
+| The rule checker (a must-see beats an avoided category), grounding constraints written by an agent, changes that name a place differently | [api/internal/plan/plan_test.go](api/internal/plan/plan_test.go) |
 | The cache, the weather client | `go test ./...` in `api/` |
 | The web app type-checks, builds and lints | `npm run build`, `npm run lint` in `web/` |
 
@@ -278,7 +286,47 @@ CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)):
 - runs the Go tests against that engine;
 - builds the web app.
 
+The release ([.github/workflows/release.yml](.github/workflows/release.yml)) builds for Linux, Windows
+and macOS and prepares Rome and Bucharest from the dated snapshot, each file checked against
+[data/osm.sha256](data/osm.sha256). It then plans and replans the sample from the unpacked archive,
+outside the repository.
+
 The evaluations need both cities' data and a GGUF model, so they run locally.
+
+## From an AI agent, without the language model
+
+An AI agent (Claude Code, Codex, Cursor and others) reads a request better than a 7B model. What
+it cannot do is walk the streets: it does not know how long the walk from the Pantheon to the
+Colosseum takes, whether a museum is open on a given Tuesday, or how to fit eight places, lunch
+and a walking limit into one day. `atlas` does that part; the agent writes the constraints.
+
+```bash
+bin/atlas cities                                    # the prepared cities
+bin/atlas schema                                    # the constraints and change formats, with defaults
+bin/atlas find --city rome Colosseum "Trevi Fountain"   # is a place on the map, under what name
+bin/atlas plan --city rome --constraints c.json --request "the traveller's words" --ics trip.ics
+bin/atlas replan --plan ID --change ch.json --instruction "it's raining, skip the Forum" --day 1 --now 11:00
+bin/atlas add-city paris --name Paris --bbox 48.84,2.31,48.88,2.37 --timezone Europe/Paris
+```
+
+Every answer is JSON:
+- **`plan`** is the itinerary: per day, the stops with their times, the walk to each in minutes
+  and metres, and whether the opening hours are known. Lunch comes with a nearby restaurant.
+- **`checks`** checks every rule of the table above on the plan as returned, with
+  `all_rules_kept` and, for a broken rule, the stop that breaks it.
+- **`grounding`** says what was taken back, when the request is given: a name the request does not
+  contain, a category it does not speak of, or a walking limit it gives as a distance, which is
+  turned into minutes in code. These are the same checks the local model's answers go through.
+
+`add-city` downloads a city centre from OpenStreetMap, at most 0.08° each way, which takes about two
+minutes per 0.02° tile on the public servers. It then builds its walking graph, and needs bash, curl
+and Python 3.
+
+The [releases](https://github.com/YUStulinu/Atlas/releases) hold the engine and `atlas` for
+Linux, Windows and macOS, with Rome and Bucharest prepared: nothing to build or install. The skill
+that teaches an agent to use it is on
+[Agensi](https://agensi.io/skills/walking-trip-planner-with-real-opening-hours).
+[samples/](samples/) has a worked example.
 
 ## Using it
 

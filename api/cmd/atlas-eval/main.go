@@ -290,12 +290,6 @@ func replan(model llm.Model, cities map[string]*plan.City, in, out string) {
 	fmt.Printf("%s: %d/%d instructions understood exactly\n", model.Name(), right, len(reqs))
 }
 
-func hm(s string) int {
-	var h, m int
-	fmt.Sscanf(s, "%d:%d", &h, &m)
-	return h*60 + m
-}
-
 // plans: the reference constraints (no model), planned on the real cities; each rule checked here,
 // apart from the engine that was supposed to follow it.
 func plans(p *plan.Planner, out string) {
@@ -320,58 +314,11 @@ func plans(p *plan.Planner, out string) {
 	// Every rule, checked from the plan as returned (not from the engine's own bookkeeping). `pre`
 	// names the plans checked: "" for the first plans, "replanned: " for the same after a change.
 	checkPlan := func(id, pre string, it *plan.Itinerary, city *plan.City) {
-		seen := map[int]bool{}
-		for _, d := range it.Days {
-			for k, s := range d.Stops {
-				if s.Lunch {
-					ok := hm(s.Stop.Start) >= hm("12:30") && hm(s.Stop.Start) <= hm("14:00")
-					note(pre+"lunch starts between 12:30 and 14:00", ok)
-					continue
-				}
-				pl := city.Places[*s.Place]
-				note(pre+"each place at most once in the trip", !seen[pl.ID])
-				seen[pl.ID] = true
-				if k > 0 && it.Constraints.MaxWalkMinutes > 0 {
-					prev := -1
-					for j := k - 1; j >= 0; j-- {
-						if !d.Stops[j].Lunch {
-							prev = j
-							break
-						}
-					}
-					if prev >= 0 {
-						ok := s.WalkMinutes <= it.Constraints.MaxWalkMinutes
-						note(pre+"every walk between two places within the limit", ok)
-						if !ok {
-							fails = append(fails, failure{id, pre + "walk", fmt.Sprintf("%s: %d min", pl.Name, s.WalkMinutes)})
-						}
-					}
-				}
-				// On rainy days the morning preference gives way (indoor places are most of what is left).
-				if slices.Contains(it.Constraints.Morning, pl.Category) && !d.Rain {
-					ok := hm(s.Stop.End) <= hm("13:00")
-					note(pre+"morning categories end by 13:00 (dry days)", ok)
-					if !ok {
-						fails = append(fails, failure{id, pre + "morning", pl.Name + " " + s.Stop.Start})
-					}
-				}
-				if d.Rain && !s.Done {
-					note(pre+"rain days: indoor places only", pl.Indoor)
-				}
-				note(pre+"visits inside the day's hours", hm(s.Stop.Start) >= hm(it.Constraints.DayStart) && hm(s.Stop.End) <= hm(it.Constraints.DayEnd))
-				if !s.Done {
-					avoided := slices.Contains(it.Constraints.Avoid, pl.Category)
-					note(pre+"no avoided category", !avoided)
-					if avoided {
-						fails = append(fails, failure{id, pre + "avoid", pl.Name + " (" + pl.Category + ")"})
-					}
-					note(pre+"no skipped place", !slices.ContainsFunc(it.Constraints.Skip, func(n string) bool {
-						f := city.Find(n)
-						return f != nil && f.ID == pl.ID
-					}))
-				}
+		for _, r := range plan.Check(it, city) {
+			note(pre+r.Rule, r.OK)
+			if !r.OK {
+				fails = append(fails, failure{id, pre + r.Rule, r.Detail})
 			}
-			note(pre+"back at the base before the day ends", hm(d.BackAt) <= hm(it.Constraints.DayEnd))
 		}
 	}
 	day0 := time.Date(2026, 11, 2, 12, 0, 0, 0, time.UTC) // plans start on Tuesday 3 November 2026
@@ -407,9 +354,7 @@ func plans(p *plan.Planner, out string) {
 			if f := city.Find(n); f != nil {
 				must++
 				if !planned[f.ID] {
-					missedMust++
-					reported := slices.ContainsFunc(it.Missed, func(m engine.Missed) bool { return m.Place == f.ID })
-					note("a must-see left out is reported with a reason", reported)
+					missedMust++ // plan.Check notes whether it is reported with a reason
 				}
 			}
 		}

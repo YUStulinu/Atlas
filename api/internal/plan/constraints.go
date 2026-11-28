@@ -256,16 +256,46 @@ func Extract(ctx context.Context, m llm.Model, request string) (*Constraints, er
 	if err := json.Unmarshal([]byte(out), &c); err != nil {
 		return nil, fmt.Errorf("the model's answer is not valid: %w", err)
 	}
-	c.MustSee, c.Skip = mentioned(c.MustSee, request), mentioned(c.Skip, request)
-	c.Avoid = slices.DeleteFunc(c.Avoid, func(cat string) bool { return !categoryMentioned(cat, request) })
+	c.Ground(request)
+	return &c, nil
+}
+
+// Ground checks constraints against the request they were read from, whoever read them (the local
+// model, or an AI agent through the command line): names not in the request are dropped, a
+// category is avoided only if the request speaks of it, and a walking limit is the one the request
+// writes. It returns what it changed, in words.
+func (c *Constraints) Ground(request string) []string {
+	var notes []string
+	keep := func(field string, in, out []string) {
+		for _, n := range in {
+			if !slices.Contains(out, n) {
+				notes = append(notes, fmt.Sprintf("%s %q dropped: the request does not name it", field, n))
+			}
+		}
+	}
+	must, skip := mentioned(c.MustSee, request), mentioned(c.Skip, request)
+	keep("must_see", c.MustSee, must)
+	keep("skip", c.Skip, skip)
+	c.MustSee, c.Skip = must, skip
+	c.Avoid = slices.DeleteFunc(c.Avoid, func(cat string) bool {
+		if categoryMentioned(cat, request) {
+			return false
+		}
+		notes = append(notes, fmt.Sprintf("avoid %q dropped: the request does not speak of it", cat))
+		return true
+	})
+	was := c.MaxWalkMinutes
 	if m, ok := walkLimit(request); ok {
 		c.MaxWalkMinutes = m
 	} else if m, ok := statedMinutes(request); ok && c.MaxWalkMinutes > 0 {
-		// The model saw a limit; the number is the one written.
+		// A limit was seen; the number is the one written.
 		c.MaxWalkMinutes = m
 	}
+	if c.MaxWalkMinutes != was {
+		notes = append(notes, fmt.Sprintf("max_walk_minutes %d -> %d, from the distance or time the request writes", was, c.MaxWalkMinutes))
+	}
 	c.Normalize()
-	return &c, nil
+	return notes
 }
 
 // mentioned keeps the names whose words all appear in the text (accents and case ignored, and a
