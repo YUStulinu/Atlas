@@ -51,8 +51,9 @@ jobs:
         run: go test ./... && go build -trimpath -ldflags="-s -w" -o "../pkg/$NAME/bin/" ./cmd/atlas
       - name: Rome and Bucharest from the dated snapshot
         run: |
-          gh release download osm-2026-10-01 -p atlas-osm-2026-10-01.tar.gz -D "$RUNNER_TEMP"
-          tar -xzf "$RUNNER_TEMP/atlas-osm-2026-10-01.tar.gz" -C data
+          # A relative path: GNU tar on Windows reads "D:\..." as a remote host.
+          gh release download osm-2026-10-01 -p atlas-osm-2026-10-01.tar.gz -D osm-download
+          tar -xzf osm-download/atlas-osm-2026-10-01.tar.gz -C data
           if command -v sha256sum >/dev/null; then sum="sha256sum"; else sum="shasum -a 256"; fi
           (cd data/osm && $sum -c ../osm.sha256)
           eng=engine/build/atlas-engine${{ matrix.exe }}
