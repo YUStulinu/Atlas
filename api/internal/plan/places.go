@@ -69,6 +69,8 @@ func LoadCities(dataDir string) (map[string]*City, error) {
 // fold lowercases and removes accents and punctuation: "Basilica di San Pietro" ~ "basilica di san pietro".
 func fold(s string) string {
 	var b strings.Builder
+	// Letters NFD does not split: "Sacré-Cœur" ~ "sacre coeur", "Straße" ~ "strasse".
+	s = strings.NewReplacer("œ", "oe", "Œ", "oe", "æ", "ae", "Æ", "ae", "ß", "ss").Replace(s)
 	for _, r := range norm.NFD.String(strings.ToLower(s)) {
 		switch {
 		case unicode.Is(unicode.Mn, r):
@@ -102,6 +104,28 @@ var aliases = map[string]string{
 	"casa poporului":           "palatul parlamentului",
 	"romanian athenaeum":       "ateneul roman",
 	"gradina cismigiu":         "parcul cismigiu",
+	// The other prepared cities: the English names travellers use for the main sights.
+	"louvre":                    "musee du louvre",
+	"louvre museum":             "musee du louvre",
+	"notre dame":                "cathedrale notre dame de paris",
+	"notre dame de paris":       "cathedrale notre dame de paris",
+	"notre dame cathedral":      "cathedrale notre dame de paris",
+	"sacre coeur":               "basilique du sacre coeur",
+	"sagrada familia":           "basilica de la sagrada familia",
+	"barcelona cathedral":       "catedral de la santa creu i santa eulalia",
+	"st stephen s cathedral":    "stephansdom",
+	"saint stephen s cathedral": "stephansdom",
+	"st stephens cathedral":     "stephansdom",
+	"duomo":                     "cattedrale di santa maria del fiore",
+	"florence cathedral":        "cattedrale di santa maria del fiore",
+	"duomo di firenze":          "cattedrale di santa maria del fiore",
+	"accademia":                 "galleria dell accademia",
+	"accademia gallery":         "galleria dell accademia",
+	"holocaust memorial":        "denkmal fur die ermordeten juden europas",
+	"thyssen museum":            "museo thyssen bornemisza",
+	"thyssen bornemisza museum": "museo thyssen bornemisza",
+	"st vitus cathedral":        "katedrala svateho vita vaclava a vojtecha",
+	"saint vitus cathedral":     "katedrala svateho vita vaclava a vojtecha",
 }
 
 // Find matches a name as a person writes it to the city's best-matching place: exact (folded)

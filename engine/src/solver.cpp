@@ -90,7 +90,7 @@ struct State {
     std::vector<int> finish;  // per day, the time back at the base
     std::vector<int> walking;
     std::vector<bool> used;
-    double value = 0;
+    double value = 0;  // what the search maximises: visit values, plus the bonus of each must-see
 
     int total_walking() const {
         int w = 0;
@@ -148,7 +148,7 @@ void insert_all(const Problem& p, State& s) {
         if (bv < 0) return;
         s.routes[bd].insert(s.routes[bd].begin() + bpos, bv);
         s.used[bv] = true;
-        s.value += p.visits[bv].value;
+        s.value += worth(p.visits[bv]);
         s.finish[bd] = bfinish;
         s.walking[bd] = bwalk;
     }
@@ -230,7 +230,7 @@ bool swap_in(const Problem& p, State& s) {
                 r = without;
                 s.used[out] = false;
                 s.used[best_v] = true;
-                s.value += p.visits[best_v].value - p.visits[out].value;
+                s.value += worth(p.visits[best_v]) - worth(p.visits[out]);
                 retime(p, s, static_cast<int>(d));
                 any = true;
             }
@@ -275,7 +275,7 @@ static void reseed_day(const Problem& p, State& s, int d, std::mt19937& rng) {
         if (p.visits[v].mandatory) kept.push_back(v);
         else {
             s.used[v] = false;
-            s.value -= p.visits[v].value;
+            s.value -= worth(p.visits[v]);
         }
     r = kept;
     std::vector<int> pool;
@@ -291,7 +291,7 @@ static void reseed_day(const Problem& p, State& s, int d, std::mt19937& rng) {
         }
         if (placed) {
             s.used[v] = true;
-            s.value += p.visits[v].value;
+            s.value += worth(p.visits[v]);
             break;
         }
     }
@@ -328,7 +328,7 @@ Solution solve(const Problem& p, const SolverOptions& o) {
                     continue;
                 }
                 cur.used[v] = false;
-                cur.value -= p.visits[v].value;
+                cur.value -= worth(p.visits[v]);
                 r.erase(r.begin() + from);
                 if (from >= static_cast<int>(r.size())) break;
             }
@@ -343,7 +343,7 @@ Solution solve(const Problem& p, const SolverOptions& o) {
                     continue;
                 }
                 cur.used[v] = false;
-                cur.value -= p.visits[v].value;
+                cur.value -= worth(p.visits[v]);
                 r.erase(r.begin() + k);
             }
             if (!schedule(p, static_cast<int>(d), r)) {

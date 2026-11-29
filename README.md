@@ -139,14 +139,27 @@ is in [results/](results/).
 
 ### The cities
 
-| | Rome | Bucharest |
-|---|---|---|
-| Area | 41.87–41.93 N, 12.45–12.53 E (the centre, Vatican to Termini) | 44.41–44.47 N, 26.06–26.14 E (the centre) |
-| Walking graph | 145,698 nodes, 164,727 edges | 57,153 nodes, 64,775 edges |
-| Contraction hierarchy | 185,295 shortcuts, built in 3.9 s | 71,727 shortcuts, 1.1 s |
-| Places | 3,975, of them 1,314 sights | 1,441, of them 403 sights |
-| Sights with opening hours in OSM | 172 (13%) | 77 (19%) |
-| …of those, parsed | 140 (81%) | 68 (88%) |
+Twelve city centres are prepared, from the same dated snapshot (1 October 2026):
+
+| City | Area | Walking graph (nodes / edges) | Places | Sights | Sights with opening hours (parsed) |
+|---|---|---|---|---|---|
+| Rome | 41.87–41.93 N, 12.45–12.53 E | 145,698 / 164,727 | 3,975 | 1,314 | 172 (140) |
+| Bucharest | 44.41–44.47 N, 26.06–26.14 E | 57,153 / 64,775 | 1,441 | 403 | 77 (68) |
+| Paris | 48.83–48.89 N, 2.29–2.37 E | 206,640 / 248,866 | 9,410 | 1,688 | 300 (252) |
+| London | 51.49–51.53 N, 0.18 W–0.06 W | 150,862 / 174,073 | 6,250 | 1,941 | 173 (141) |
+| Barcelona | 41.37–41.43 N, 2.13–2.21 E | 146,665 / 183,782 | 5,671 | 1,056 | 87 (40) |
+| Amsterdam | 52.35–52.39 N, 4.86–4.94 E | 52,446 / 60,708 | 2,330 | 437 | 106 (85) |
+| Prague | 50.06–50.10 N, 14.38–14.44 E | 61,778 / 70,537 | 2,925 | 1,270 | 142 (126) |
+| Lisbon | 38.69–38.73 N, 9.22 W–9.12 W | 66,297 / 75,030 | 2,956 | 802 | 99 (69) |
+| Vienna | 48.19–48.23 N, 16.34–16.40 E | 52,188 / 61,003 | 3,677 | 1,725 | 163 (124) |
+| Florence | 43.76–43.78 N, 11.24–11.28 E | 20,181 / 23,550 | 1,338 | 445 | 54 (39) |
+| Berlin | 52.50–52.54 N, 13.36–13.42 E | 57,332 / 68,565 | 2,914 | 1,633 | 177 (153) |
+| Madrid | 40.40–40.43 N, 3.72 W–3.68 W | 27,719 / 32,837 | 3,039 | 733 | 57 (32) |
+
+Each builds in 1 to 18 seconds. Travellers' English names for the main sights are matched to their
+OpenStreetMap names ("Sagrada Familia", "St Stephen's Cathedral", "Duomo"). A few famous places are
+not in the data under a name the search finds (Casa Batlló and Casa Milà in Barcelona) or are squares,
+which are not places (Old Town Square in Prague).
 
 Most sights have no opening hours in OpenStreetMap. For them the planner assumes 09:00–18:00
 and the app says so on each stop.
@@ -178,7 +191,7 @@ big for the exact method, so the solver is compared with greedy insertion.
 | Three days: ILS over greedy | +5.5% value, 0.69 s | +41% value, 0.38 s |
 | Plans breaking a rule | 0 | 0 |
 
-Two bugs these benchmarks found are fixed:
+Three bugs are fixed, the first two found by these benchmarks:
 - **Rule-breaking plans.** The shake could remove a visit whose two neighbours were then too far
   apart for the walking limit, and the plan kept that gap. Now the cut goes on until the day is
   feasible.
@@ -186,6 +199,9 @@ Two bugs these benchmarks found are fixed:
   rebuilding the first one it found: the worst Bucharest day was 46% below the optimum. Now and
   then a day restarts from a random seed visit. The worst gap fell to 3.8%, and the optimum share
   rose from 86% to 96%.
+- **A must-see dropped for fillers.** The search compared plans without the must-see bonus, so when
+  a must-see needed a cheap stop on the way (Notre-Dame to the Louvre is more than a 20-minute
+  walk), the plan with more small museums won. Found on the Paris data; an engine test now covers it.
 
 On Bucharest's three-day instances greedy does badly: the sights are sparse, and greedy fills
 the mornings with what is near.
@@ -287,7 +303,7 @@ CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)):
 - builds the web app.
 
 The release ([.github/workflows/release.yml](.github/workflows/release.yml)) builds for Linux, Windows
-and macOS and prepares Rome and Bucharest from the dated snapshot, each file checked against
+and macOS and prepares the twelve cities from the dated snapshot, each file checked against
 [data/osm.sha256](data/osm.sha256). It then plans and replans the sample from the unpacked archive,
 outside the repository.
 
@@ -323,7 +339,7 @@ minutes per 0.02° tile on the public servers. It then builds its walking graph,
 and Python 3.
 
 The [releases](https://github.com/YUStulinu/Atlas/releases) hold the engine and `atlas` for
-Linux, Windows and macOS, with Rome and Bucharest prepared: nothing to build or install. The skill
+Linux, Windows and macOS, with all twelve cities prepared: nothing to build or install. The skill
 that teaches an agent to use it is on
 [Agensi](https://agensi.io/skills/walking-trip-planner-with-real-opening-hours).
 [samples/](samples/) has a worked example.
@@ -340,7 +356,7 @@ Requirements:
 
 ```bash
 bash scripts/fetch-deps.sh                 # nlohmann/json, llama.cpp server (CUDA on Windows; --cpu without an NVIDIA GPU)
-bash scripts/fetch-osm.sh all              # Rome and Bucharest as on 2026-10-01; slow (the public Overpass servers are busy)
+bash scripts/fetch-osm.sh all              # every city of data/cities.json as on 2026-10-01 (about an hour)
 cmake -S engine -B engine/build && cmake --build engine/build --config Release
 engine/build/Release/atlas-engine build rome
 engine/build/Release/atlas-engine build bucharest

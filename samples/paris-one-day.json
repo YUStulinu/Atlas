@@ -1,0 +1,8 @@
+{
+ "days": 1,
+ "start_date": "2026-12-03",
+ "max_walk_minutes": 20,
+ "pace": "normal",
+ "interests": ["museum"],
+ "must_see": ["Louvre", "Notre Dame"]
+}

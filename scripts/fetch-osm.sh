@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Downloads a city's OpenStreetMap data as it was on a fixed date (Overpass "attic" queries), so the
 # same command always gives the same data: the walkable street network and the places worth visiting.
-#   scripts/fetch-osm.sh rome|bucharest|all
+#   scripts/fetch-osm.sh <city>|all          (the cities of data/cities.json)
 # The city's bounding box (data/cities.json) is fetched in tiles of 0.02 degrees (a dated query over a
 # whole city times out on the public servers), politely, one at a time. Ways crossing tile borders
 # come twice; the engine merges them by id. Each answer is normalised (scripts/normalize-osm.py)
@@ -13,7 +13,7 @@ out="$root/data/osm"
 mkdir -p "$out"
 DATE="2026-10-01T00:00:00Z"
 UA="Atlas/0.1 (https://github.com/YUStulinu/Atlas)"
-SERVERS=("https://overpass-api.de/api/interpreter" "https://overpass.private.coffee/api/interpreter")
+SERVERS=("https://maps.mail.ru/osm/tools/overpass/api/interpreter" "https://overpass-api.de/api/interpreter" "https://overpass.private.coffee/api/interpreter")
 # A Python that runs (on Windows "python3" may be the Store's placeholder, which only prints a hint).
 PY=""
 for c in python3 python; do
@@ -91,7 +91,7 @@ out center tags qt;"
 }
 
 case "${1:-all}" in
-  all) for c in rome bucharest; do city "$c"; done ;;
+  all) for c in $("$PY" -c "import json,sys; sys.stdout.write(' '.join(json.load(open(sys.argv[1]))))" "$root/data/cities.json"); do city "$c"; done ;;
   *) city "$1" ;;
 esac
 echo "OpenStreetMap data in $out"

@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag like v0.1.0: the engine and the atlas command are built for Linux, Windows and macOS,
-# with Rome and Bucharest prepared from the dated OpenStreetMap snapshot (the release
+# with every city of data/cities.json prepared from the dated OpenStreetMap snapshot (the release
 # osm-2026-10-01, every file checked against data/osm.sha256). Before anything is published, each
 # archive is unpacked outside the repository and planned with the way an AI agent uses it.
 on:
@@ -49,11 +49,11 @@ jobs:
         env:
           CGO_ENABLED: "0"
         run: go test ./... && go build -trimpath -ldflags="-s -w" -o "../pkg/$NAME/bin/" ./cmd/atlas
-      - name: Rome and Bucharest from the dated snapshot
+      - name: The cities, from the dated snapshot
         run: |
           # A relative path: GNU tar on Windows reads "D:\..." as a remote host.
-          gh release download osm-2026-10-01 -p atlas-osm-2026-10-01.tar.gz -D osm-download
-          tar -xzf osm-download/atlas-osm-2026-10-01.tar.gz -C data
+          gh release download osm-2026-10-01 -p atlas-osm-2026-10-01-12-cities.tar.gz -D osm-download
+          tar -xzf osm-download/atlas-osm-2026-10-01-12-cities.tar.gz -C data
           if command -v sha256sum >/dev/null; then sum="sha256sum"; else sum="shasum -a 256"; fi
           (cd data/osm && $sum -c ../osm.sha256)
           eng=engine/build/atlas-engine${{ matrix.exe }}
@@ -61,7 +61,7 @@ jobs:
           d="pkg/$NAME"
           mkdir -p "$d/data/cities" "$d/scripts"
           cp "$eng" "$d/bin/"
-          for c in rome bucharest; do "$eng" build $c --osm data/osm --out "$d/data/cities"; done
+          for c in $(python -c "import json,sys; sys.stdout.write(' '.join(json.load(open('data/cities.json'))))"); do "$eng" build $c --osm data/osm --out "$d/data/cities"; done
           cp data/cities.json data/osm.sha256 "$d/data/"
           cp scripts/fetch-osm.sh scripts/normalize-osm.py "$d/scripts/"
           cp -r samples LICENSE README.md "$d/"
@@ -72,7 +72,7 @@ jobs:
           cp -r "pkg/$NAME" "$RUNNER_TEMP/$NAME" && cd "$RUNNER_TEMP/$NAME"
           a=bin/atlas${{ matrix.exe }}
           q() { python -c "import json,sys; d=json.load(sys.stdin); sys.stdout.write(str($1))"; }
-          [ "$($a cities | q 'len(d)')" = 2 ]
+          [ "$($a cities | q 'len(d)')" = 12 ]
           req="2 days in Rome from 3 December 2026, museums in the morning, at most 1 km between sights, no churches, I want the Pantheon and the Colosseum. Rain is forecast for the second day."
           $a plan --city rome --constraints samples/rome-two-days.json --request "$req" --ics trip.ics > plan.json
           [ "$(q 'd["checks"]["all_rules_kept"]' < plan.json)" = True ]
@@ -83,7 +83,10 @@ jobs:
           id=$(q 'd["plan"]["id"]' < plan.json)
           echo '{"skip":["Colosseo"],"pace":"relaxed"}' | $a replan --plan "$id" --change - --day 1 --now 11:00 > re.json
           [ "$(q 'd["checks"]["all_rules_kept"]' < re.json)" = True ]
-          echo "plan and replan keep every rule"
+          $a plan --city paris --constraints samples/paris-one-day.json > paris.json
+          [ "$(q 'd["checks"]["all_rules_kept"]' < paris.json)" = True ]
+          [ "$(q 'len(d["plan"]["missed"]) + len(d["plan"]["unknown_names"])' < paris.json)" = 0 ]
+          echo "plan and replan keep every rule; Paris plans its must-sees"
       - name: Pack
         run: |
           cd pkg

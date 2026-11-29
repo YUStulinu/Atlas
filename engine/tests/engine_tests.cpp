@@ -203,6 +203,38 @@ static void test_solver() {
     bool has = false;
     for (int v : s.routes[0]) has |= v == 7;
     check(has, "a mandatory visit is planned even when others are worth more per minute");
+
+    // Two must-sees too far apart for the walking limit: the second fits only after a cheap stop
+    // between them, at the cost of fillers worth more. The search must take that trade (it once
+    // compared plans without the must-see bonus and kept the fillers).
+    Problem q;
+    std::vector<int> pos = {0, 0, 1, 2, 3, 4, 5, 15, 30};  // base, A, five fillers, C, B
+    q.locs = static_cast<int>(pos.size());
+    q.travel.resize(pos.size() * pos.size());
+    for (size_t i = 0; i < pos.size(); ++i)
+        for (size_t j = 0; j < pos.size(); ++j) q.travel[i * pos.size() + j] = std::abs(pos[i] - pos[j]);
+    q.max_leg = 20;
+    Day qd;
+    qd.start = 540;
+    qd.end = 1020;
+    q.days.push_back(qd);
+    auto add = [&](int loc, int duration, double value, bool mandatory) {
+        Visit v;
+        v.loc = loc;
+        v.duration = duration;
+        v.value = value;
+        v.mandatory = mandatory;
+        v.windows = {{{540, 1020}}};
+        q.visits.push_back(v);
+    };
+    add(1, 30, 1, true);                             // A
+    for (int i = 2; i <= 6; ++i) add(i, 60, 9, false);  // fillers near A
+    add(7, 10, 1, false);                            // C, between A and B
+    add(8, 150, 1, true);                            // B
+    Solution qs = solve(q);
+    bool a_in = false, b_in = false;
+    for (int v : qs.routes[0]) a_in |= v == 0, b_in |= v == 7;
+    check(a_in && b_in && schedule(q, 0, qs.routes[0]), "two must-sees beyond the walking limit are both planned, with a stop between");
 }
 
 // Several days with lunch and a tight walking limit: the shake removes visits, and a removal can

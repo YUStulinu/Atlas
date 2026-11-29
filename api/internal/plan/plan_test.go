@@ -219,6 +219,19 @@ func TestGrounding(t *testing.T) {
 	}
 }
 
+func TestFindOtherCities(t *testing.T) {
+	c := &City{Places: []Place{{ID: 0, Name: "Basilique du Sacré-Cœur", Value: 9}, {ID: 1, Name: "Escoles de la Sagrada Família", Value: 3},
+		{ID: 2, Name: "Basílica de la Sagrada Família", Value: 9}, {ID: 3, Name: "Domschatz", NameEn: "Treasure of St. Stephen's Cathedral", Value: 4},
+		{ID: 4, Name: "Stephansdom", NameEn: "Saint Stephen's Cathedral", Value: 9}, {ID: 5, Name: "Duomo", Value: 1},
+		{ID: 6, Name: "Cattedrale di Santa Maria del Fiore", Value: 9}, {ID: 7, Name: "Straßenbahn", Value: 1}}}
+	for q, want := range map[string]int{"Sacre Coeur": 0, "Sagrada Familia": 2, "St Stephen's Cathedral": 4, "Duomo": 6,
+		"Florence Cathedral": 6, "strassenbahn": 7} {
+		if p := c.Find(q); p == nil || p.ID != want {
+			t.Errorf("%s -> %+v", q, p)
+		}
+	}
+}
+
 func TestFindRomanianArticle(t *testing.T) {
 	c := &City{Places: []Place{{ID: 0, Name: "Pantheon", Value: 9}, {ID: 1, Name: "Colosseo", Value: 10}, {ID: 2, Name: "Ateneul Român", Value: 8}}}
 	for q, want := range map[string]int{"Pantheonul": 0, "Colosseumul": 1, "ateneul roman": 2, "Ateneului Român": 2} {
