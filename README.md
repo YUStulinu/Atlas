@@ -2,6 +2,8 @@
 
 > **Use it from your AI agent.** The [Walking Trip Planner with Real Opening Hours](https://agensi.io/skills/walking-trip-planner-with-real-opening-hours) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/bpg0K) and [Gumroad](https://iustinprodan.gumroad.com/l/eoxtdd).
 
+> **Try it free first.** [Atlas Lite](https://agensi.io/skills/free-city-walking-itinerary-day-plan-by-neighbourhood) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/6bl5s) and [Gumroad](https://iustinprodan.gumroad.com/l/atlas-lite).
+
 A walking-trip planner that takes real constraints seriously. You say what you want, in Romanian or
 English ("3 zile în Roma, muzee dimineața, maxim 20 de minute de mers între obiective"), and Atlas
 plans the days:
