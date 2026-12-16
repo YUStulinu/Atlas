@@ -5,6 +5,12 @@
 #   scripts/fetch-deps.sh [--cpu] [--no-llama]
 # The OpenStreetMap data comes from scripts/fetch-osm.sh; the language model (a GGUF file) is yours.
 set -euo pipefail
+# Git Bash on some Windows images has no unzip; Windows' own tar.exe (bsdtar) reads zip files.
+# shortcut: the fallback handles only "unzip -qo ZIP [-d DIR]", the only form used here.
+command -v unzip >/dev/null 2>&1 || unzip() {
+  local z="$2" d="${4:-.}"; mkdir -p "$d"
+  "$SYSTEMROOT/System32/tar.exe" -xf "$(cygpath -w "$z")" -C "$(cygpath -w "$d")"
+}
 root="$(cd "$(dirname "$0")/.." && pwd)"
 dl="$root/third_party/downloads"
 mkdir -p "$dl" "$root/third_party/nlohmann"
