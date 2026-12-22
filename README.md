@@ -344,8 +344,10 @@ and Python 3.
 
 The [releases](https://github.com/YUStulinu/Atlas/releases) hold the engine and `atlas` for
 Linux, Windows and macOS, with all twelve cities prepared: nothing to build or install. The skill
-that teaches an agent to use it is on
-[Agensi](https://agensi.io/skills/walking-trip-planner-with-real-opening-hours).
+on [Agensi](https://agensi.io/skills/walking-trip-planner-with-real-opening-hours) does not need them:
+it brings its own planner in one Python file. It also keeps booked tickets at their exact time, makes a
+printable day sheet with a street map, writes GPX and KML files, knows the national holidays of 28
+European countries, and checks an itinerary you already have.
 [samples/](samples/) has a worked example.
 
 ## Using it
