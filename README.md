@@ -419,3 +419,7 @@ The code is MIT ([LICENSE](LICENSE)). Its dependencies and data come under their
 | MapLibre GL JS | BSD-3-Clause |
 | React | MIT |
 | The Qwen2.5 models | Qwen license; 3B: research license, not for commercial use |
+
+---
+
+[Commit history](https://github.com/YUStulinu/Atlas/commits/main/) · [Contributors](https://github.com/YUStulinu/Atlas/graphs/contributors)
