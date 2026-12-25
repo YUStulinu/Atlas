@@ -1,6 +1,6 @@
 # Atlas
 
-> **Use it from your AI agent.** The [Walking Trip Planner with Real Opening Hours](https://agensi.io/skills/walking-trip-planner-with-real-opening-hours) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/bpg0K), [Gumroad](https://iustinprodan.gumroad.com/l/eoxtdd) and [AgentAlley](https://agentalley.io/item/?slug=atlas-walking-trip-plans-with-real-opening-hours).
+> **Use it from your AI agent.** The [Trip Planner & Travel Itinerary: City Walking Tour by Day](https://agensi.io/skills/trip-planner-travel-itinerary-city-walking-tour-by-day) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/bpg0K), [Gumroad](https://iustinprodan.gumroad.com/l/eoxtdd) and [AgentAlley](https://agentalley.io/item/?slug=atlas-walking-trip-plans-with-real-opening-hours).
 
 > **Try it free first.** [Atlas Lite](https://agensi.io/skills/free-city-walking-itinerary-day-plan-by-neighbourhood) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/6bl5s), [Gumroad](https://iustinprodan.gumroad.com/l/atlas-lite) and [AgentAlley](https://agentalley.io/item/?slug=atlas-lite-free-walking-day-plan-for-a-city).
 
@@ -344,7 +344,7 @@ and Python 3.
 
 The [releases](https://github.com/YUStulinu/Atlas/releases) hold the engine and `atlas` for
 Linux, Windows and macOS, with all twelve cities prepared: nothing to build or install. The skill
-on [Agensi](https://agensi.io/skills/walking-trip-planner-with-real-opening-hours) does not need them:
+on [Agensi](https://agensi.io/skills/trip-planner-travel-itinerary-city-walking-tour-by-day) does not need them:
 it brings its own planner in one Python file. It also keeps booked tickets at their exact time, makes a
 printable day sheet with a street map, writes GPX and KML files, knows the national holidays of 28
 European countries, and checks an itinerary you already have.
